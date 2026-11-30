@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   Calendar,
@@ -60,6 +60,7 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const resultRef = useRef<HTMLDivElement | null>(null);
   const [submitResult, setSubmitResult] = useState<{
     type: 'success' | 'whatsapp_ready' | 'error';
     message: string;
@@ -67,6 +68,12 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
     whatsappMessage?: string;
     whatsappUrl?: string | null;
   } | null>(null);
+
+  useEffect(() => {
+    if (submitResult && resultRef.current) {
+      resultRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [submitResult]);
 
   const resetForm = () => {
     setForm({
@@ -187,122 +194,6 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
           slots are finalized once Naraina Dental Centre contacts you.
         </p>
       </div>
-
-      {submitResult && submitResult.type === 'whatsapp_ready' && (
-        <div
-          role="status"
-          className="mb-7 rounded-2xl border border-[#21A6A1]/40 bg-[#F4F8FC] p-5 sm:p-6"
-        >
-          <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#21A6A1] text-white">
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h3 className="font-display text-lg font-bold text-[#123B63]">
-                Ready to Send on WhatsApp
-              </h3>
-              <p className="mt-1 text-xs sm:text-sm text-[#243447] leading-relaxed">
-                {submitResult.message}
-              </p>
-
-              {submitResult.whatsappMessage && (
-                <pre className="mt-4 whitespace-pre-wrap rounded-xl border border-[#123B63]/12 bg-white p-4 font-sans text-xs sm:text-sm leading-relaxed text-[#243447]">
-                  {submitResult.whatsappMessage}
-                </pre>
-              )}
-
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                {submitResult.whatsappUrl && (
-                  <a
-                    href={submitResult.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      trackEvent('whatsapp_click', {
-                        source: 'appointment_form_submit',
-                        treatment: form.treatment,
-                      })
-                    }
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#21A6A1] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#198B87] transition-colors min-h-[44px]"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>Send All Details on WhatsApp</span>
-                  </a>
-                )}
-
-                {submitResult.whatsappMessage && (
-                  <button
-                    type="button"
-                    onClick={() => handleCopyMessage(submitResult.whatsappMessage!)}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#123B63]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#123B63] hover:bg-[#F4F8FC] min-h-[42px]"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-[#21A6A1]" aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copy Message</span>
-                      </>
-                    )}
-                  </button>
-                )}
-
-                <a
-                  href={CLINIC_CONFIG.contact.phoneHref}
-                  onClick={() => trackEvent('phone_click', { source: 'appointment_whatsapp_card' })}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#123B63]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#123B63] hover:bg-[#F4F8FC] tabular-nums min-h-[42px]"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#21A6A1]" aria-hidden="true" />
-                  <span>Call {CLINIC_CONFIG.contact.phone}</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={resetForm}
-                  className="text-xs font-medium text-[#667085] hover:text-[#123B63] underline ml-auto"
-                >
-                  Clear Form
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {submitResult && submitResult.type !== 'whatsapp_ready' && (
-        <div
-          role="alert"
-          className={`mb-6 rounded-2xl border p-4 text-sm ${
-            submitResult.type === 'success'
-              ? 'border-[#21A6A1]/40 bg-[#21A6A1]/10 text-[#123B63]'
-              : 'border-red-300 bg-red-50 text-red-900'
-          }`}
-        >
-          <div className="flex items-start gap-3">
-            {submitResult.type === 'success' ? (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#21A6A1]" aria-hidden="true" />
-            ) : (
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-            )}
-            <div>
-              <p className="font-semibold">
-                {submitResult.type === 'success'
-                  ? 'Appointment Request Received'
-                  : 'Submission Failed'}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed">{submitResult.message}</p>
-              {submitResult.enquiryId && (
-                <p className="mt-2 font-mono text-xs tabular-nums">
-                  Enquiry Reference: {submitResult.enquiryId}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
         <div className="hidden" aria-hidden="true">
@@ -543,6 +434,129 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
           )}
         </button>
       </form>
+
+      {submitResult && (
+        <div ref={resultRef} className="mt-7">
+          {submitResult.type === 'whatsapp_ready' ? (
+            <div
+              role="status"
+              className="rounded-2xl border border-[#21A6A1]/40 bg-[#F4F8FC] p-5 sm:p-6"
+            >
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#21A6A1] text-white">
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-display text-lg font-bold text-[#123B63]">
+                    Ready to Send on WhatsApp
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm text-[#243447] leading-relaxed">
+                    {submitResult.message}
+                  </p>
+
+                  {submitResult.whatsappMessage && (
+                    <pre className="mt-4 whitespace-pre-wrap rounded-xl border border-[#123B63]/12 bg-white p-4 font-sans text-xs sm:text-sm leading-relaxed text-[#243447]">
+                      {submitResult.whatsappMessage}
+                    </pre>
+                  )}
+
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    {submitResult.whatsappUrl && (
+                      <a
+                        href={submitResult.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent('whatsapp_click', {
+                            source: 'appointment_form_submit',
+                            treatment: form.treatment,
+                          })
+                        }
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#21A6A1] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#198B87] transition-colors min-h-[44px]"
+                      >
+                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        <span>Send All Details on WhatsApp</span>
+                      </a>
+                    )}
+
+                    {submitResult.whatsappMessage && (
+                      <button
+                        type="button"
+                        onClick={() => handleCopyMessage(submitResult.whatsappMessage!)}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#123B63]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#123B63] hover:bg-[#F4F8FC] min-h-[42px]"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#21A6A1]" aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Copy Message</span>
+                          </>
+                        )}
+                      </button>
+                    )}
+
+                    <a
+                      href={CLINIC_CONFIG.contact.phoneHref}
+                      onClick={() =>
+                        trackEvent('phone_click', { source: 'appointment_whatsapp_card' })
+                      }
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#123B63]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#123B63] hover:bg-[#F4F8FC] tabular-nums min-h-[42px]"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#21A6A1]" aria-hidden="true" />
+                      <span>Call {CLINIC_CONFIG.contact.phone}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={resetForm}
+                      className="text-xs font-medium text-[#667085] hover:text-[#123B63] underline ml-auto"
+                    >
+                      Clear Form
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div
+              role="alert"
+              className={`rounded-2xl border p-4 text-sm ${
+                submitResult.type === 'success'
+                  ? 'border-[#21A6A1]/40 bg-[#21A6A1]/10 text-[#123B63]'
+                  : 'border-red-300 bg-red-50 text-red-900'
+              }`}
+            >
+              <div className="flex items-start gap-3">
+                {submitResult.type === 'success' ? (
+                  <CheckCircle2
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#21A6A1]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                )}
+                <div>
+                  <p className="font-semibold">
+                    {submitResult.type === 'success'
+                      ? 'Appointment Request Received'
+                      : 'Submission Failed'}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed">{submitResult.message}</p>
+                  {submitResult.enquiryId && (
+                    <p className="mt-2 font-mono text-xs tabular-nums">
+                      Enquiry Reference: {submitResult.enquiryId}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
