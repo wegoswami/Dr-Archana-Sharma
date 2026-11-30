@@ -331,10 +331,93 @@ ${urlEntries}
 </urlset>`);
   });
 
-  // Robots.txt
+  // Google Search Console HTML file verification
+  app.get('/google20e306314b2c9da9.html', (_req: Request, res: Response) => {
+    res.header('Content-Type', 'text/html; charset=utf-8');
+    res.send('google-site-verification: google20e306314b2c9da9.html');
+  });
+
+  // Machine-readable clinic summary for AI Search / Answer Engines (llms.txt standard)
+  app.get('/llms.txt', (_req: Request, res: Response) => {
+    res.header('Content-Type', 'text/plain; charset=utf-8');
+    res.send(`# Dr. Archana Sharma – Naraina Dental Centre
+
+> Dental Clinic / Dental Surgeon serving Naraina Vihar, Naraina, and New Delhi, India.
+
+## Doctor & Practice Overview
+- Doctor: Dr. Archana Sharma (Dental Surgeon, 25+ years of clinical experience)
+- Clinic Name: Dr. Archana Sharma – Naraina Dental Centre
+- Primary Website: ${SITE_DOMAIN}/
+- Phone & WhatsApp: +91-9811759289
+- Email: drarchanasharma24@gmail.com
+- Opening Hours: Monday to Saturday: 9:30 AM – 8:00 PM (Sunday: Closed)
+
+## Clinic Branches
+1. Primary Branch – Dr. Archana Sharma – Naraina Dental Centre
+   Address: A-17 B2, Shindi Colony, Naraina Vihar, Naraina, New Delhi, Delhi – 110028, India
+   Phone: +91-9811759289
+2. Second Branch – Dr. Archana Sharma – Naraina Dental Centre (Branch 2)
+   Address: WZ-435 A, Naraina, New Delhi, Delhi – 110028, India
+   Phone: +91-9811759289
+
+## Dental Treatments & Services
+- General Dentistry: ${SITE_DOMAIN}/dental-treatments/general-dentistry/
+- Root Canal Treatment: ${SITE_DOMAIN}/dental-treatments/root-canal-treatment/
+- Dental Implants: ${SITE_DOMAIN}/dental-treatments/dental-implants/
+- Teeth Whitening: ${SITE_DOMAIN}/dental-treatments/teeth-whitening/
+- Dental Cleaning (Scaling & Polishing): ${SITE_DOMAIN}/dental-treatments/dental-cleaning/
+- Orthodontic Braces: ${SITE_DOMAIN}/dental-treatments/braces/
+- Dental Crowns & Bridges: ${SITE_DOMAIN}/dental-treatments/dental-crowns-bridges/
+- Tooth Extraction: ${SITE_DOMAIN}/dental-treatments/tooth-extraction/
+- Children's Dentistry: ${SITE_DOMAIN}/dental-treatments/childrens-dentistry/
+- Gum Treatment: ${SITE_DOMAIN}/dental-treatments/gum-treatment/
+
+## Key Pages
+- About Dr. Archana Sharma: ${SITE_DOMAIN}/about/
+- Clinic Facilities & Equipment: ${SITE_DOMAIN}/facilities/
+- Real Clinic Photo Gallery: ${SITE_DOMAIN}/gallery/
+- Patient Reviews Summary: ${SITE_DOMAIN}/reviews/
+- Oral Health Education Blog: ${SITE_DOMAIN}/blog/
+- Book Appointment Enquiry: ${SITE_DOMAIN}/appointment/
+- Contact & Directions: ${SITE_DOMAIN}/contact/
+- Sitemap: ${SITE_DOMAIN}/sitemap.xml
+`);
+  });
+
+  // Robots.txt (allows standard search engines and AI answer/search crawlers)
   app.get('/robots.txt', (_req: Request, res: Response) => {
-    res.header('Content-Type', 'text/plain');
+    res.header('Content-Type', 'text/plain; charset=utf-8');
     res.send(`User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
 Allow: /
 Disallow: /admin/
 Disallow: /api/

@@ -1,6 +1,18 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { AlertCircle, Calendar, CheckCircle2, Info, Phone } from 'lucide-react';
-import { CLINIC_CONFIG } from '../config/clinic';
+import {
+  AlertCircle,
+  Calendar,
+  Check,
+  CheckCircle2,
+  Copy,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
+import {
+  buildWhatsAppUrl,
+  CLINIC_CONFIG,
+  formatAppointmentWhatsAppMessage,
+} from '../config/clinic';
 import { TREATMENTS } from '../data/treatments';
 import { useBackendStatus } from '../hooks/useBackendStatus';
 import { submitAppointmentEnquiry } from '../services/api';
@@ -24,7 +36,7 @@ const TIME_WINDOWS = [
 ];
 
 export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps) {
-  const { status: backendStatus, loading: statusLoading } = useBackendStatus();
+  const { status: backendStatus } = useBackendStatus();
 
   const [form, setForm] = useState<AppointmentFormInput>({
     fullName: '',
@@ -47,15 +59,46 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
 
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [submitResult, setSubmitResult] = useState<{
-    type: 'success' | 'error' | 'setup_required';
+    type: 'success' | 'whatsapp_ready' | 'error';
     message: string;
     enquiryId?: string;
+    whatsappMessage?: string;
+    whatsappUrl?: string | null;
   } | null>(null);
+
+  const resetForm = () => {
+    setForm({
+      fullName: '',
+      phone: '',
+      email: '',
+      branch: CLINIC_CONFIG.branches[0].name,
+      treatment: defaultTreatment || 'General Consultation',
+      preferredDate: '',
+      preferredTime: TIME_WINDOWS[0],
+      message: '',
+      consentGiven: false,
+      website: '',
+    });
+    setSubmitResult(null);
+    setCopied(false);
+  };
+
+  const handleCopyMessage = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitResult(null);
+    setCopied(false);
 
     const validationErrors = validateAppointmentInput(form);
     if (Object.keys(validationErrors).length > 0) {
@@ -66,6 +109,9 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
     setErrors({});
     setSubmitting(true);
 
+    const whatsappMessage = formatAppointmentWhatsAppMessage(form);
+    const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+
     try {
       const response = await submitAppointmentEnquiry(form);
       if (response.ok) {
@@ -75,6 +121,8 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
           message:
             'Your appointment request has been received. The clinic will contact you to confirm availability.',
           enquiryId: response.enquiryId,
+          whatsappMessage,
+          whatsappUrl,
         });
         setForm({
           fullName: '',
@@ -94,9 +142,13 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
         response.code === 'BACKEND_NOT_CONFIGURED' ||
         response.code === 'BACKEND_PERSISTENCE_UNAVAILABLE'
       ) {
+        trackEvent('appointment_whatsapp_prepared', { treatment: form.treatment });
         setSubmitResult({
-          type: 'setup_required',
-          message: response.message,
+          type: 'whatsapp_ready',
+          message:
+            'Your complete appointment details have been formatted below. Click Send on WhatsApp to send all filled information directly to Naraina Dental Centre.',
+          whatsappMessage,
+          whatsappUrl,
         });
       } else {
         setSubmitResult({
@@ -106,8 +158,11 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
       }
     } catch {
       setSubmitResult({
-        type: 'error',
-        message: 'Network error while sending your appointment enquiry. Please try again.',
+        type: 'whatsapp_ready',
+        message:
+          'Your appointment details are ready below. Send them directly on WhatsApp or call the clinic.',
+        whatsappMessage,
+        whatsappUrl,
       });
     } finally {
       setSubmitting(false);
@@ -128,48 +183,102 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
           Request Your Dental Consultation
         </h2>
         <p className="mt-2 text-sm text-[#667085] leading-relaxed">
-          Submitting this form sends an appointment enquiry. Confirmed time slots are finalized only
-          after Naraina Dental Centre checks availability and contacts you.
+          Fill in your preferred clinic branch, treatment, date, and contact details. Confirmed time
+          slots are finalized once Naraina Dental Centre contacts you.
         </p>
       </div>
 
-      {/* Honest Backend Setup State Notice */}
-      {!statusLoading && backendStatus && !backendStatus.firestoreConfigured && (
+      {submitResult && submitResult.type === 'whatsapp_ready' && (
         <div
           role="status"
-          className="mb-6 rounded-2xl border border-amber-300/80 bg-amber-50/80 p-4 text-sm text-[#243447]"
+          className="mb-7 rounded-2xl border border-[#21A6A1]/40 bg-[#F4F8FC] p-5 sm:p-6"
         >
           <div className="flex items-start gap-3">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
-            <div>
-              <p className="font-semibold text-amber-900">
-                Database Storage Pending Setup — Call or WhatsApp Directly
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#21A6A1] text-white">
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="font-display text-lg font-bold text-[#123B63]">
+                Ready to Send on WhatsApp
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-[#243447] leading-relaxed">
+                {submitResult.message}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-amber-900/90">
-                Online database persistence (Firebase Firestore) has not been configured yet. You
-                can call{' '}
+
+              {submitResult.whatsappMessage && (
+                <pre className="mt-4 whitespace-pre-wrap rounded-xl border border-[#123B63]/12 bg-white p-4 font-sans text-xs sm:text-sm leading-relaxed text-[#243447]">
+                  {submitResult.whatsappMessage}
+                </pre>
+              )}
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                {submitResult.whatsappUrl && (
+                  <a
+                    href={submitResult.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('whatsapp_click', {
+                        source: 'appointment_form_submit',
+                        treatment: form.treatment,
+                      })
+                    }
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#21A6A1] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#198B87] transition-colors min-h-[44px]"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Send All Details on WhatsApp</span>
+                  </a>
+                )}
+
+                {submitResult.whatsappMessage && (
+                  <button
+                    type="button"
+                    onClick={() => handleCopyMessage(submitResult.whatsappMessage!)}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#123B63]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#123B63] hover:bg-[#F4F8FC] min-h-[42px]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#21A6A1]" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Copy Message</span>
+                      </>
+                    )}
+                  </button>
+                )}
+
                 <a
                   href={CLINIC_CONFIG.contact.phoneHref}
-                  className="font-semibold underline tabular-nums"
+                  onClick={() => trackEvent('phone_click', { source: 'appointment_whatsapp_card' })}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#123B63]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#123B63] hover:bg-[#F4F8FC] tabular-nums min-h-[42px]"
                 >
-                  {CLINIC_CONFIG.contact.phone}
-                </a>{' '}
-                or chat on WhatsApp for immediate appointment enquiries.
-              </p>
+                  <Phone className="h-3.5 w-3.5 text-[#21A6A1]" aria-hidden="true" />
+                  <span>Call {CLINIC_CONFIG.contact.phone}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="text-xs font-medium text-[#667085] hover:text-[#123B63] underline ml-auto"
+                >
+                  Clear Form
+                </button>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {submitResult && (
+      {submitResult && submitResult.type !== 'whatsapp_ready' && (
         <div
           role="alert"
           className={`mb-6 rounded-2xl border p-4 text-sm ${
             submitResult.type === 'success'
               ? 'border-[#21A6A1]/40 bg-[#21A6A1]/10 text-[#123B63]'
-              : submitResult.type === 'setup_required'
-                ? 'border-amber-300 bg-amber-50 text-amber-950'
-                : 'border-red-300 bg-red-50 text-red-900'
+              : 'border-red-300 bg-red-50 text-red-900'
           }`}
         >
           <div className="flex items-start gap-3">
@@ -182,22 +291,9 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
               <p className="font-semibold">
                 {submitResult.type === 'success'
                   ? 'Appointment Request Received'
-                  : submitResult.type === 'setup_required'
-                    ? 'Backend Storage Not Configured'
-                    : 'Submission Failed'}
+                  : 'Submission Failed'}
               </p>
               <p className="mt-1 text-xs leading-relaxed">{submitResult.message}</p>
-              {submitResult.type === 'setup_required' && (
-                <div className="mt-3 flex flex-wrap gap-3">
-                  <a
-                    href={CLINIC_CONFIG.contact.phoneHref}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#123B63] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2477B8]"
-                  >
-                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Call {CLINIC_CONFIG.contact.phone}</span>
-                  </a>
-                </div>
-              )}
               {submitResult.enquiryId && (
                 <p className="mt-2 font-mono text-xs tabular-nums">
                   Enquiry Reference: {submitResult.enquiryId}
@@ -432,8 +528,19 @@ export function AppointmentForm({ defaultTreatment = '' }: AppointmentFormProps)
           disabled={submitting}
           className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#123B63] px-7 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-[#2477B8] disabled:opacity-60 transition-colors duration-150 min-h-[46px]"
         >
-          <Calendar className="h-4 w-4" aria-hidden="true" />
-          <span>{submitting ? 'Submitting Enquiry...' : 'Submit Appointment Request'}</span>
+          {backendStatus?.firestoreConfigured ? (
+            <>
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span>{submitting ? 'Submitting Enquiry...' : 'Submit Appointment Request'}</span>
+            </>
+          ) : (
+            <>
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {submitting ? 'Preparing WhatsApp Enquiry...' : 'Prepare & Send on WhatsApp'}
+              </span>
+            </>
+          )}
         </button>
       </form>
     </div>

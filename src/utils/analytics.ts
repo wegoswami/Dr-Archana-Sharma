@@ -9,9 +9,11 @@ declare global {
 
 export type ClinicAnalyticsEvent =
   | 'appointment_form_submit'
+  | 'appointment_whatsapp_prepared'
   | 'whatsapp_click'
   | 'phone_click'
-  | 'contact_form_submit';
+  | 'contact_form_submit'
+  | 'contact_whatsapp_prepared';
 
 export function trackEvent(eventName: ClinicAnalyticsEvent, params: Record<string, string> = {}): void {
   const { ga4MeasurementId, gtmId } = CLINIC_CONFIG.analytics;

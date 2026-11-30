@@ -17,6 +17,50 @@ export function buildWhatsAppUrl(customMessage?: string): string | null {
   return `https://wa.me/${digits}?text=${text}`;
 }
 
+export function formatAppointmentWhatsAppMessage(data: {
+  fullName: string;
+  phone: string;
+  email?: string;
+  branch: string;
+  treatment: string;
+  preferredDate: string;
+  preferredTime: string;
+  message?: string;
+}): string {
+  return [
+    'Hello Dr. Archana Sharma – Naraina Dental Centre,',
+    'I would like to request a dental appointment:',
+    '',
+    `Patient Name: ${data.fullName.trim()}`,
+    `Phone: ${data.phone.trim()}`,
+    ...(data.email?.trim() ? [`Email: ${data.email.trim()}`] : []),
+    `Branch: ${data.branch.trim()}`,
+    `Treatment: ${data.treatment.trim()}`,
+    `Preferred Date: ${data.preferredDate}`,
+    `Preferred Time: ${data.preferredTime}`,
+    ...(data.message?.trim() ? [`Notes: ${data.message.trim()}`] : []),
+  ].join('\n');
+}
+
+export function formatContactWhatsAppMessage(data: {
+  name: string;
+  phone: string;
+  email?: string;
+  subject?: string;
+  message: string;
+}): string {
+  return [
+    'Hello Dr. Archana Sharma – Naraina Dental Centre,',
+    'I have a clinic enquiry:',
+    '',
+    `Name: ${data.name.trim()}`,
+    `Phone: ${data.phone.trim()}`,
+    ...(data.email?.trim() ? [`Email: ${data.email.trim()}`] : []),
+    ...(data.subject?.trim() ? [`Subject: ${data.subject.trim()}`] : []),
+    `Message: ${data.message.trim()}`,
+  ].join('\n');
+}
+
 const SUPPLIED_GOOGLE_MAPS_URL =
   'https://www.google.com/local/place/fid/0x390d032bf1b7e9bf:0x796609a713876b1a/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid%3DNlPYGDDZTPCnnTwp1yZf5w%26cb_client%3Dlu.gallery.gps%26w%3D160%26h%3D106%26yaw%3D186.75658%26pitch%3D0%26thumbfov%3D100&ik=CAISFk5sUFlHRERaVFBDbm5Ud3AxeVpmNXc%3D&vp=Da_BOkMVAAAAAA';
 
@@ -101,7 +145,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
   },
   analytics: {
     ga4MeasurementId: (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined)?.trim() || '',
-    gtmId: (import.meta.env.VITE_GTM_ID as string | undefined)?.trim() || '',
+    gtmId: (import.meta.env.VITE_GTM_ID as string | undefined)?.trim() || 'GTM-N56RF3BR',
     gscVerification: (import.meta.env.VITE_GSC_VERIFICATION as string | undefined)?.trim() || '',
   },
 };

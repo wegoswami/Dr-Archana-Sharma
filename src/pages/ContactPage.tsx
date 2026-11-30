@@ -3,15 +3,21 @@ import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   Calendar,
+  Check,
   CheckCircle2,
   Clock,
-  Info,
+  Copy,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
-import { CLINIC_CONFIG } from '../config/clinic';
+import {
+  buildWhatsAppUrl,
+  CLINIC_CONFIG,
+  formatContactWhatsAppMessage,
+} from '../config/clinic';
 import { useBackendStatus } from '../hooks/useBackendStatus';
 import { submitContactEnquiry } from '../services/api';
 import { trackEvent } from '../utils/analytics';
@@ -26,7 +32,7 @@ import { SeoHead } from '../components/SeoHead';
 import { WhatsAppButton } from '../components/WhatsAppAction';
 
 export function ContactPage() {
-  const { status: backendStatus, loading: statusLoading } = useBackendStatus();
+  const { status: backendStatus } = useBackendStatus();
 
   const [form, setForm] = useState<ContactFormInput>({
     name: '',
@@ -39,9 +45,12 @@ export function ContactPage() {
   });
   const [errors, setErrors] = useState<ContactValidationErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [result, setResult] = useState<{
-    type: 'success' | 'error' | 'setup_required';
+    type: 'success' | 'whatsapp_ready' | 'error';
     message: string;
+    whatsappMessage?: string;
+    whatsappUrl?: string | null;
   } | null>(null);
 
   const breadcrumbs = [
@@ -49,9 +58,20 @@ export function ContactPage() {
     { name: 'Contact', path: '/contact/' },
   ];
 
+  const handleCopy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setResult(null);
+    setCopied(false);
     const validationErrors = validateContactInput(form);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -60,6 +80,9 @@ export function ContactPage() {
 
     setErrors({});
     setSubmitting(true);
+    const whatsappMessage = formatContactWhatsAppMessage(form);
+    const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+
     try {
       const response = await submitContactEnquiry(form);
       if (response.ok) {
@@ -83,7 +106,14 @@ export function ContactPage() {
         response.code === 'BACKEND_NOT_CONFIGURED' ||
         response.code === 'BACKEND_PERSISTENCE_UNAVAILABLE'
       ) {
-        setResult({ type: 'setup_required', message: response.message });
+        trackEvent('contact_whatsapp_prepared');
+        setResult({
+          type: 'whatsapp_ready',
+          message:
+            'Your message has been formatted below. Click Send on WhatsApp to message all details directly to Naraina Dental Centre.',
+          whatsappMessage,
+          whatsappUrl,
+        });
       } else {
         setResult({
           type: 'error',
@@ -92,8 +122,10 @@ export function ContactPage() {
       }
     } catch {
       setResult({
-        type: 'error',
-        message: 'Network error while sending message. Please try again.',
+        type: 'whatsapp_ready',
+        message: 'Your message is ready below to send directly on WhatsApp.',
+        whatsappMessage,
+        whatsappUrl,
       });
     } finally {
       setSubmitting(false);
@@ -266,29 +298,74 @@ export function ContactPage() {
                 enquiry below or call {CLINIC_CONFIG.contact.phone}.
               </p>
 
-              {!statusLoading && backendStatus && !backendStatus.firestoreConfigured && (
-                <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50/70 p-4 text-xs text-amber-950 flex items-start gap-3">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-                  <p>
-                    Database storage is pending Firebase configuration. For immediate assistance,
-                    call{' '}
-                    <a href={CLINIC_CONFIG.contact.phoneHref} className="font-semibold underline">
-                      {CLINIC_CONFIG.contact.phone}
-                    </a>{' '}
-                    or message via WhatsApp.
-                  </p>
+              {result && result.type === 'whatsapp_ready' && (
+                <div
+                  role="status"
+                  className="mt-5 rounded-2xl border border-[#21A6A1]/40 bg-[#F4F8FC] p-5"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#21A6A1] text-white">
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-display text-base font-bold text-[#123B63]">
+                        Ready to Send on WhatsApp
+                      </p>
+                      <p className="mt-1 text-xs sm:text-sm text-[#243447] leading-relaxed">
+                        {result.message}
+                      </p>
+                      {result.whatsappMessage && (
+                        <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-[#123B63]/12 bg-white p-3.5 font-sans text-xs leading-relaxed text-[#243447]">
+                          {result.whatsappMessage}
+                        </pre>
+                      )}
+                      <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+                        {result.whatsappUrl && (
+                          <a
+                            href={result.whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() =>
+                              trackEvent('whatsapp_click', { source: 'contact_form_submit' })
+                            }
+                            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#21A6A1] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#198B87] transition-colors min-h-[42px]"
+                          >
+                            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                            <span>Send All Details on WhatsApp</span>
+                          </a>
+                        )}
+                        {result.whatsappMessage && (
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(result.whatsappMessage!)}
+                            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#123B63]/20 bg-white px-4 py-2 text-xs font-semibold text-[#123B63] hover:bg-[#F4F8FC] min-h-[40px]"
+                          >
+                            {copied ? (
+                              <>
+                                <Check className="h-3.5 w-3.5 text-[#21A6A1]" aria-hidden="true" />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>Copy Message</span>
+                              </>
+                            )}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
 
-              {result && (
+              {result && result.type !== 'whatsapp_ready' && (
                 <div
                   role="alert"
-                  className={`mt-5 rounded-xl border p-4 text-sm flex items-start gap-3 ${
+                  className={`mt-5 rounded-2xl border p-4 text-sm flex items-start gap-3 ${
                     result.type === 'success'
                       ? 'border-[#21A6A1]/40 bg-[#21A6A1]/10 text-[#123B63]'
-                      : result.type === 'setup_required'
-                        ? 'border-amber-300 bg-amber-50 text-amber-950'
-                        : 'border-red-300 bg-red-50 text-red-900'
+                      : 'border-red-300 bg-red-50 text-red-900'
                   }`}
                 >
                   {result.type === 'success' ? (
@@ -427,10 +504,19 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#123B63] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2477B8] disabled:opacity-60 transition-colors min-h-[44px]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#123B63] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2477B8] disabled:opacity-60 transition-colors min-h-[44px]"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
+                  {backendStatus?.firestoreConfigured ? (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>{submitting ? 'Preparing WhatsApp...' : 'Prepare & Send on WhatsApp'}</span>
+                    </>
+                  )}
                 </button>
               </form>
             </div>
