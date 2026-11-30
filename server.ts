@@ -3,6 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import { HOMEPAGE_FAQS } from './src/data/faqs';
+import { TREATMENTS } from './src/data/treatments';
+import { resolveRouteSeo } from './src/seo/routeMetadata';
 
 dotenv.config();
 
@@ -11,7 +14,45 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
-const SITE_DOMAIN = (process.env.APP_URL || 'https://drarchanasharma.in').replace(/\/+$/, '');
+const SITE_DOMAIN = (process.env.PUBLIC_SITE_URL || 'https://drarchanasharma.in').replace(/\/+$/, '');
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function injectRouteSeo(html: string, reqPath: string, siteDomain: string): string {
+  const meta = resolveRouteSeo(reqPath, siteDomain);
+  const canonicalUrl = `${siteDomain}${meta.canonicalPath}`;
+  const ogImage = `${siteDomain}${meta.ogImagePath}`;
+  const robots = meta.noindex
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+  const seoBlock = `<!-- SEO_META_START -->
+    <title>${escapeHtmlAttr(meta.title)}</title>
+    <meta name="description" content="${escapeHtmlAttr(meta.description)}" />
+    <meta name="robots" content="${robots}" />
+    <link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />
+    <meta property="og:type" content="${meta.ogType}" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Dr. Archana Sharma – Naraina Dental Centre" />
+    <meta property="og:title" content="${escapeHtmlAttr(meta.title)}" />
+    <meta property="og:description" content="${escapeHtmlAttr(meta.description)}" />
+    <meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />
+    <meta property="og:image" content="${escapeHtmlAttr(ogImage)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtmlAttr(meta.title)}" />
+    <meta name="twitter:description" content="${escapeHtmlAttr(meta.description)}" />
+    <meta name="twitter:image" content="${escapeHtmlAttr(ogImage)}" />
+    <script id="clinic-structured-data" type="application/ld+json">${JSON.stringify(meta.structuredData)}</script>
+    <!-- SEO_META_END -->`;
+
+  return html.replace(/<!-- SEO_META_START -->[\s\S]*?<!-- SEO_META_END -->/, seoBlock);
+}
 
 // Simple in-memory rate limiter for form endpoints (spam protection)
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -380,7 +421,37 @@ ${urlEntries}
 - Oral Health Education Blog: ${SITE_DOMAIN}/blog/
 - Book Appointment Enquiry: ${SITE_DOMAIN}/appointment/
 - Contact & Directions: ${SITE_DOMAIN}/contact/
+- Full AI Reference: ${SITE_DOMAIN}/llms-full.txt
 - Sitemap: ${SITE_DOMAIN}/sitemap.xml
+`);
+  });
+
+  // Extended AI Reference (llms-full.txt) with verified treatments & FAQs
+  app.get('/llms-full.txt', (_req: Request, res: Response) => {
+    res.header('Content-Type', 'text/plain; charset=utf-8');
+    const treatmentLines = TREATMENTS.map(
+      (t) => `- ${t.name} (${SITE_DOMAIN}/dental-treatments/${t.slug}/): ${t.shortDescription}`,
+    ).join('\n');
+    const faqLines = HOMEPAGE_FAQS.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n');
+
+    res.send(`# Dr. Archana Sharma – Naraina Dental Centre (Complete Clinic Reference)
+
+> Dental Surgeon with 25+ years of clinical experience serving Naraina Vihar, Naraina, and New Delhi, India.
+
+## Verified Clinic Contact & Hours
+- Clinic Name: Dr. Archana Sharma – Naraina Dental Centre
+- Doctor: Dr. Archana Sharma (Dental Surgeon, 25+ years experience)
+- Phone & WhatsApp: +91-9811759289
+- Email: drarchanasharma24@gmail.com
+- Hours: Monday to Saturday, 9:30 AM – 8:00 PM (Sunday: Closed)
+- Primary Branch Address: A-17 B2, Shindi Colony, Naraina Vihar, Naraina, New Delhi, Delhi – 110028, India
+- Second Branch Address: WZ-435 A, Naraina, New Delhi, Delhi – 110028, India
+
+## Dental Treatments
+${treatmentLines}
+
+## Frequently Asked Questions
+${faqLines}
 `);
   });
 
@@ -422,6 +493,11 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 Sitemap: ${SITE_DOMAIN}/sitemap.xml
 `);
   });
@@ -432,14 +508,42 @@ Sitemap: ${SITE_DOMAIN}/sitemap.xml
       server: { middlewareMode: true },
       appType: 'spa',
     });
+
+    app.use(async (req, res, next) => {
+      const reqPath = req.path;
+      const isHtmlRoute =
+        req.method === 'GET' &&
+        !reqPath.startsWith('/api/') &&
+        !reqPath.startsWith('/@') &&
+        !reqPath.startsWith('/src/') &&
+        !reqPath.startsWith('/node_modules/') &&
+        !path.extname(reqPath);
+
+      if (!isHtmlRoute) {
+        return next();
+      }
+
+      try {
+        const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        const withSeo = injectRouteSeo(transformed, req.originalUrl, SITE_DOMAIN);
+        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(withSeo);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath, { index: false }));
-    app.get('*', (_req: Request, res: Response) => {
+    app.get('*', (req: Request, res: Response) => {
       const indexHtmlPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexHtmlPath)) {
-        res.sendFile(indexHtmlPath);
+        const rawHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+        const withSeo = injectRouteSeo(rawHtml, req.originalUrl, SITE_DOMAIN);
+        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(withSeo);
       } else {
         res.status(404).send('Application build not found. Run npm run build first.');
       }

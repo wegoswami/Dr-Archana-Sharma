@@ -49,19 +49,32 @@ export function SeoHead({
     const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
     const canonicalUrl = `${CLINIC_CONFIG.domain}${normalizedPath}`;
 
+    const ogImage = `${CLINIC_CONFIG.domain}${
+      articleSchema?.image || '/src/assets/clinic/dr_archana_sharma_clinic_cabin_consultation.jpg'
+    }`;
+
     document.title = title;
     upsertMeta('name', 'description', description);
-    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
+    upsertMeta(
+      'name',
+      'robots',
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    );
 
     upsertMeta('property', 'og:type', ogType);
+    upsertMeta('property', 'og:locale', 'en_IN');
     upsertMeta('property', 'og:site_name', CLINIC_CONFIG.clinicName);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:image', ogImage);
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', ogImage);
 
     if (CLINIC_CONFIG.analytics.gscVerification) {
       upsertMeta('name', 'google-site-verification', CLINIC_CONFIG.analytics.gscVerification);
@@ -82,7 +95,7 @@ export function SeoHead({
         '@id': `${CLINIC_CONFIG.domain}/#website`,
         url: `${CLINIC_CONFIG.domain}/`,
         name: CLINIC_CONFIG.clinicName,
-        inLanguage: 'en',
+        inLanguage: 'en-IN',
       },
       {
         '@type': 'WebPage',
@@ -90,6 +103,7 @@ export function SeoHead({
         url: canonicalUrl,
         name: title,
         description,
+        inLanguage: 'en-IN',
         isPartOf: { '@id': `${CLINIC_CONFIG.domain}/#website` },
       },
     ];
