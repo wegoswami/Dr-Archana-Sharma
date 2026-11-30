@@ -1,0 +1,374 @@
+import express, { Request, Response } from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const IS_PROD = process.env.NODE_ENV === 'production';
+const SITE_DOMAIN = (process.env.APP_URL || 'https://drarchanasharma.in').replace(/\/+$/, '');
+
+// Simple in-memory rate limiter for form endpoints (spam protection)
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_MAX_REQUESTS = 12;
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT_MAX_REQUESTS;
+}
+
+function getBackendConfigurationState() {
+  const firebaseProjectId = (process.env.FIREBASE_PROJECT_ID || '').trim();
+  const firebaseApiKey = (process.env.FIREBASE_WEB_API_KEY || '').trim();
+  const firebaseAuthDomain = (process.env.FIREBASE_AUTH_DOMAIN || '').trim();
+  const adminAllowlist = (process.env.ADMIN_ALLOWLIST_EMAILS || '').trim();
+
+  const firestoreConfigured = Boolean(firebaseProjectId && firebaseApiKey);
+  const firebaseAuthConfigured = Boolean(firebaseProjectId && firebaseApiKey && firebaseAuthDomain);
+  const adminAllowlistConfigured = Boolean(adminAllowlist);
+
+  const missingItems: string[] = [];
+  if (!firebaseProjectId) missingItems.push('FIREBASE_PROJECT_ID');
+  if (!firebaseApiKey) missingItems.push('FIREBASE_WEB_API_KEY');
+  if (!firebaseAuthDomain) missingItems.push('FIREBASE_AUTH_DOMAIN');
+  if (!adminAllowlist) missingItems.push('ADMIN_ALLOWLIST_EMAILS');
+
+  return {
+    configured: firestoreConfigured && firebaseAuthConfigured,
+    firestoreConfigured,
+    firebaseAuthConfigured,
+    adminAllowlistConfigured,
+    whatsappConfigured: true,
+    missingItems,
+  };
+}
+
+function isNonEmptyString(val: unknown, maxLen: number): val is string {
+  return typeof val === 'string' && val.trim().length > 0 && val.trim().length <= maxLen;
+}
+
+function isOptionalString(val: unknown, maxLen: number): boolean {
+  return val === undefined || val === null || (typeof val === 'string' && val.trim().length <= maxLen);
+}
+
+function isValidPhone(phone: string): boolean {
+  const cleaned = phone.replace(/[\s\-().]/g, '');
+  return /^(\+?\d{10,15})$/.test(cleaned);
+}
+
+function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
+function getTodayIsoDate(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+const TREATMENT_SLUGS = [
+  'general-dentistry',
+  'root-canal-treatment',
+  'dental-implants',
+  'teeth-whitening',
+  'dental-cleaning',
+  'braces',
+  'dental-crowns-bridges',
+  'tooth-extraction',
+  'childrens-dentistry',
+  'gum-treatment',
+];
+
+const BLOG_SLUGS = [
+  'importance-of-regular-dental-checkups',
+  'how-to-maintain-good-oral-hygiene',
+  'common-causes-of-tooth-pain',
+  'what-to-know-before-a-root-canal-treatment',
+  'daily-dental-care-tips-for-children',
+  'why-professional-dental-cleaning-matters',
+];
+
+async function createServer() {
+  const app = express();
+  app.set('trust proxy', 1);
+  app.use(express.json({ limit: '32kb' }));
+
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  });
+
+  app.get('/api/backend-status', (_req: Request, res: Response) => {
+    res.json(getBackendConfigurationState());
+  });
+
+  app.get('/api/admin/status', (_req: Request, res: Response) => {
+    const state = getBackendConfigurationState();
+    res.json({
+      ...state,
+      message: state.configured
+        ? 'Firebase Authentication and Firestore configuration detected.'
+        : 'Firebase Authentication and Firestore database are not yet provisioned for this clinic site.',
+    });
+  });
+
+  app.post('/api/appointments', (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({
+        ok: false,
+        code: 'RATE_LIMITED',
+        message: 'Too many requests submitted recently. Please wait a few minutes before trying again.',
+      });
+      return;
+    }
+
+    const body = req.body as Record<string, unknown>;
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      res.status(400).json({ ok: false, code: 'INVALID_PAYLOAD', message: 'Invalid request body.' });
+      return;
+    }
+
+    // Honeypot spam check
+    if (typeof body.website === 'string' && body.website.trim().length > 0) {
+      res.status(400).json({ ok: false, code: 'SPAM_REJECTED', message: 'Submission rejected.' });
+      return;
+    }
+
+    const errors: Record<string, string> = {};
+
+    if (!isNonEmptyString(body.fullName, 120) || body.fullName.trim().length < 2) {
+      errors.fullName = 'Patient full name is required (2–120 characters).';
+    }
+
+    if (!isNonEmptyString(body.phone, 24) || !isValidPhone(body.phone)) {
+      errors.phone = 'A valid 10-to-15 digit phone number is required.';
+    }
+
+    if (!isOptionalString(body.email, 160)) {
+      errors.email = 'Email format is invalid.';
+    } else if (typeof body.email === 'string' && body.email.trim() && !isValidEmail(body.email)) {
+      errors.email = 'Please provide a valid email address.';
+    }
+
+    if (!isNonEmptyString(body.branch, 160)) {
+      errors.branch = 'Please select a clinic branch.';
+    }
+
+    if (!isNonEmptyString(body.treatment, 120)) {
+      errors.treatment = 'Please select a treatment or enquiry category.';
+    }
+
+    if (!isNonEmptyString(body.preferredDate, 20) || !/^\d{4}-\d{2}-\d{2}$/.test(body.preferredDate)) {
+      errors.preferredDate = 'A valid preferred date (YYYY-MM-DD) is required.';
+    } else if (body.preferredDate < getTodayIsoDate()) {
+      errors.preferredDate = 'Preferred appointment date cannot be in the past.';
+    }
+
+    if (!isNonEmptyString(body.preferredTime, 60)) {
+      errors.preferredTime = 'Preferred time window is required.';
+    }
+
+    if (!isOptionalString(body.message, 1200)) {
+      errors.message = 'Message must be under 1200 characters.';
+    }
+
+    if (body.consentGiven !== true) {
+      errors.consentGiven = 'Explicit consent is required to submit an appointment enquiry.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      res.status(400).json({
+        ok: false,
+        code: 'VALIDATION_ERROR',
+        message: 'Please review the highlighted form fields.',
+        errors,
+      });
+      return;
+    }
+
+    const backendState = getBackendConfigurationState();
+    if (!backendState.firestoreConfigured) {
+      res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message:
+          'Appointment storage (Firebase Firestore) is not configured yet. Your request could not be saved. Please configure Firebase credentials or contact the clinic directly once contact details are published.',
+        missingItems: backendState.missingItems,
+      });
+      return;
+    }
+
+    res.status(503).json({
+      ok: false,
+      code: 'BACKEND_PERSISTENCE_UNAVAILABLE',
+      message:
+        'Database storage endpoint is awaiting verified Firestore project provisioning before accepting live patient enquiries.',
+    });
+  });
+
+  app.post('/api/contact', (req: Request, res: Response) => {
+    const clientIp = req.ip || 'unknown';
+    if (isRateLimited(clientIp)) {
+      res.status(429).json({
+        ok: false,
+        code: 'RATE_LIMITED',
+        message: 'Too many requests submitted recently. Please wait a few minutes before trying again.',
+      });
+      return;
+    }
+
+    const body = req.body as Record<string, unknown>;
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      res.status(400).json({ ok: false, code: 'INVALID_PAYLOAD', message: 'Invalid request body.' });
+      return;
+    }
+
+    if (typeof body.website === 'string' && body.website.trim().length > 0) {
+      res.status(400).json({ ok: false, code: 'SPAM_REJECTED', message: 'Submission rejected.' });
+      return;
+    }
+
+    const errors: Record<string, string> = {};
+    if (!isNonEmptyString(body.name, 120) || body.name.trim().length < 2) {
+      errors.name = 'Name is required.';
+    }
+    if (!isNonEmptyString(body.phone, 24) || !isValidPhone(body.phone)) {
+      errors.phone = 'Valid phone number is required.';
+    }
+    if (!isOptionalString(body.email, 160)) {
+      errors.email = 'Invalid email.';
+    } else if (typeof body.email === 'string' && body.email.trim() && !isValidEmail(body.email)) {
+      errors.email = 'Please enter a valid email address.';
+    }
+    if (!isNonEmptyString(body.message, 1500) || body.message.trim().length < 10) {
+      errors.message = 'Message must be at least 10 characters.';
+    }
+    if (body.consentGiven !== true) {
+      errors.consentGiven = 'Consent is required.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      res.status(400).json({
+        ok: false,
+        code: 'VALIDATION_ERROR',
+        message: 'Please correct the errors in the contact form.',
+        errors,
+      });
+      return;
+    }
+
+    const backendState = getBackendConfigurationState();
+    if (!backendState.firestoreConfigured) {
+      res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message:
+          'Contact enquiry storage is not configured yet. Please configure Firebase Firestore or clinic email delivery before accepting live messages.',
+        missingItems: backendState.missingItems,
+      });
+      return;
+    }
+
+    res.status(503).json({
+      ok: false,
+      code: 'BACKEND_PERSISTENCE_UNAVAILABLE',
+      message: 'Backend persistence is awaiting clinic database provisioning.',
+    });
+  });
+
+  // Dynamic XML Sitemap
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    const staticPaths = [
+      '/',
+      '/about/',
+      '/dental-treatments/',
+      '/facilities/',
+      '/gallery/',
+      '/reviews/',
+      '/blog/',
+      '/appointment/',
+      '/contact/',
+      '/privacy-policy/',
+      '/terms-and-conditions/',
+    ];
+
+    const allPaths = [
+      ...staticPaths,
+      ...TREATMENT_SLUGS.map((slug) => `/dental-treatments/${slug}/`),
+      ...BLOG_SLUGS.map((slug) => `/blog/${slug}/`),
+    ];
+
+    const lastMod = new Date().toISOString().split('T')[0];
+    const urlEntries = allPaths
+      .map(
+        (routePath) => `  <url>
+    <loc>${SITE_DOMAIN}${routePath}</loc>
+    <lastmod>${lastMod}</lastmod>
+    <changefreq>${routePath === '/' ? 'weekly' : 'monthly'}</changefreq>
+    <priority>${routePath === '/' ? '1.0' : routePath.startsWith('/dental-treatments/') ? '0.8' : '0.7'}</priority>
+  </url>`,
+      )
+      .join('\n');
+
+    res.header('Content-Type', 'application/xml');
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urlEntries}
+</urlset>`);
+  });
+
+  // Robots.txt
+  app.get('/robots.txt', (_req: Request, res: Response) => {
+    res.header('Content-Type', 'text/plain');
+    res.send(`User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: ${SITE_DOMAIN}/sitemap.xml
+`);
+  });
+
+  if (!IS_PROD) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.resolve(__dirname, 'dist');
+    app.use(express.static(distPath, { index: false }));
+    app.get('*', (_req: Request, res: Response) => {
+      const indexHtmlPath = path.join(distPath, 'index.html');
+      if (fs.existsSync(indexHtmlPath)) {
+        res.sendFile(indexHtmlPath);
+      } else {
+        res.status(404).send('Application build not found. Run npm run build first.');
+      }
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Dr. Archana Sharma Dental Clinic server running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+createServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
