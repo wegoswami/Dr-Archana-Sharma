@@ -14,7 +14,7 @@ export const HOMEPAGE_FAQS: TreatmentFAQ[] = [
   {
     question: 'What are the clinic opening hours?',
     answer:
-      'Naraina Dental Centre is open Monday to Saturday from 9:30 AM to 8:00 PM, and remains closed on Sundays.',
+      'Both branches of Naraina Dental Centre are open Monday to Saturday from 10:00 AM to 2:00 PM and 4:00 PM to 8:00 PM, and remain closed on Sundays.',
   },
   {
     question: 'What should I bring to my first dental appointment?',

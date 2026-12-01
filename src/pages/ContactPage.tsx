@@ -136,7 +136,7 @@ export function ContactPage() {
     <>
       <SeoHead
         title="Contact Naraina Dental Centre | Dr. Archana Sharma, Delhi"
-        description="Contact Dr. Archana Sharma across Naraina Vihar (A-17 B2) & Naraina (WZ-435 A). Open Mon–Sat 9:30 AM–8:00 PM. Call or WhatsApp +91-9811759289 today."
+        description="Contact Dr. Archana Sharma across Naraina Vihar (A-17 B2) & Naraina (WZ-435 A). Open Mon–Sat 10 AM–2 PM & 4–8 PM (Sun Closed). Call +91-9811759289."
         canonicalPath="/contact/"
         breadcrumbs={breadcrumbs}
         includeDentistSchema
@@ -257,21 +257,33 @@ export function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-display text-base font-semibold text-[#123B63]">
-                        Google Maps &amp; Clinic 360° Photosphere
+                        Google Maps Directions &amp; 360° Clinic View
                       </h3>
                       <p className="mt-1 text-xs leading-relaxed text-[#667085]">
-                        Open the supplied Google Maps link to view Naraina Dental Centre&apos;s
-                        verified location and 360° clinic photosphere imagery.
+                        Get turn-by-turn Google Maps directions to our Primary Branch in Naraina
+                        Vihar (A-17 B2) or explore the clinic&apos;s 360° photosphere view.
                       </p>
-                      <a
-                        href={CLINIC_CONFIG.maps.googleMapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#123B63] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2477B8] transition-colors min-h-[40px]"
-                      >
-                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Open Google Maps Clinic View</span>
-                      </a>
+                      <div className="mt-4 flex flex-wrap gap-2.5">
+                        <a
+                          href={CLINIC_CONFIG.maps.googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#123B63] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2477B8] transition-colors min-h-[40px]"
+                        >
+                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Get Directions (Naraina Vihar)</span>
+                        </a>
+                        {CLINIC_CONFIG.maps.googleBusinessProfileUrl && (
+                          <a
+                            href={CLINIC_CONFIG.maps.googleBusinessProfileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full border border-[#123B63]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#123B63] hover:bg-[#F4F8FC] transition-colors min-h-[40px]"
+                          >
+                            <span>360° Clinic Photosphere</span>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

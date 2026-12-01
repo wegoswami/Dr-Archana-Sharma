@@ -50,7 +50,7 @@ export function SeoHead({
     const canonicalUrl = `${CLINIC_CONFIG.domain}${normalizedPath}`;
 
     const ogImage = `${CLINIC_CONFIG.domain}${
-      articleSchema?.image || '/src/assets/clinic/dr_archana_sharma_clinic_cabin_consultation.jpg'
+      articleSchema?.image || '/src/assets/clinic/branch1_naraina_vihar_glass_entrance_reception.jpg'
     }`;
 
     document.title = title;
@@ -151,7 +151,20 @@ export function SeoHead({
               'Friday',
               'Saturday',
             ],
-            opens: '09:30',
+            opens: '10:00',
+            closes: '14:00',
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+            ],
+            opens: '16:00',
             closes: '20:00',
           },
         ],

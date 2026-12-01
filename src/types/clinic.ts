@@ -7,6 +7,11 @@ export interface ClinicBranch {
   address: string;
   locality: string;
   phone: string;
+  established?: string;
+  registrationNumber?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  imageFit?: 'cover' | 'contain';
   googleMapsUrl: string;
   googleMapsEmbedUrl: string;
 }
@@ -45,6 +50,7 @@ export interface ClinicConfig {
     photoIsPlaceholder: boolean;
     profession: string;
     experience: string;
+    established: string;
     introduction: string;
     biography: string;
     qualifications: string;
@@ -127,9 +133,11 @@ export interface BlogArticle {
 }
 
 export type GalleryCategory =
+  | 'Exterior & Signage'
+  | 'Reception & Waiting'
   | 'Consultation & Cabin'
-  | 'Doctor Portrait'
   | 'Treatment Rooms'
+  | 'Doctor Portrait'
   | 'Clinic Philosophy & Team'
   | 'Services Overview';
 
@@ -137,6 +145,7 @@ export interface GalleryItem {
   id: string;
   title: string;
   category: GalleryCategory;
+  branch?: 'Primary Branch (Naraina Vihar)' | 'Second Branch (WZ-435 A, Naraina)' | 'Clinic Identity & Education';
   imageUrl?: string;
   webpUrl?: string;
   width?: number;

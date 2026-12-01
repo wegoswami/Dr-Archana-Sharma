@@ -77,33 +77,33 @@ export function TreatmentsIndexPage() {
         <section className="rounded-3xl border border-[#123B63]/10 bg-[#F4F8FC] p-6 sm:p-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
-              <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-[#123B63]/10 bg-white p-2 clinic-card-shadow">
-                <div className="aspect-[4/5] w-full">
+              <div className="mx-auto max-w-[300px] overflow-hidden rounded-2xl border border-[#123B63]/10 bg-white clinic-card-shadow">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#F4F8FC]">
                   <ClinicImage
-                    src={CLINIC_PHOTOS.servicesBanner.jpgSrc}
-                    webpSrc={CLINIC_PHOTOS.servicesBanner.webpSrc}
-                    alt={CLINIC_PHOTOS.servicesBanner.alt}
-                    width={CLINIC_PHOTOS.servicesBanner.width}
-                    height={CLINIC_PHOTOS.servicesBanner.height}
-                    fit="contain"
+                    src={CLINIC_PHOTOS.branch1TreatmentOperatory.jpgSrc}
+                    webpSrc={CLINIC_PHOTOS.branch1TreatmentOperatory.webpSrc}
+                    alt={CLINIC_PHOTOS.branch1TreatmentOperatory.alt}
+                    width={CLINIC_PHOTOS.branch1TreatmentOperatory.width}
+                    height={CLINIC_PHOTOS.branch1TreatmentOperatory.height}
+                    fit="cover"
                     loading="eager"
-                    sizes="260px"
+                    sizes="300px"
                   />
                 </div>
               </div>
             </div>
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#2477B8]">
-                Clinic Services Card · A-17 Naraina Vihar
+                Naraina Dental Centre · Estd. 2001
               </p>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#123B63]">
                 Core Dental Care &amp; Educational Guides
               </h2>
               <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#243447]">
-                Naraina Dental Centre&apos;s clinic services banner highlights Tooth Extraction,
-                Dental Implants, Braces, Tooth Filling, Dentures, and Single Sitting RCT. Select
-                any category below to read patient-friendly educational overviews or book a
-                consultation to discuss your exact dental needs.
+                Naraina Dental Centre offers consultations across general dentistry, root canal
+                treatment, dental implants, teeth whitening, scaling, braces, crowns &amp; bridges,
+                extractions, children&apos;s dentistry, and gum care. Select any category below to
+                read patient-friendly educational overviews or book a consultation.
               </p>
               <div className="mt-6 flex flex-wrap gap-4">
                 <Link

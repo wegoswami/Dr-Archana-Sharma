@@ -29,8 +29,7 @@ interface AppointmentFormProps {
 }
 
 const TIME_WINDOWS = [
-  'Morning (9:30 AM – 12:30 PM)',
-  'Afternoon (12:30 PM – 4:00 PM)',
+  'Morning (10:00 AM – 2:00 PM)',
   'Evening (4:00 PM – 8:00 PM)',
   'Flexible / Any Available Slot',
 ];

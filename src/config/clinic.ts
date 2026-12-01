@@ -64,6 +64,9 @@ export function formatContactWhatsAppMessage(data: {
 const SUPPLIED_GOOGLE_MAPS_URL =
   'https://www.google.com/local/place/fid/0x390d032bf1b7e9bf:0x796609a713876b1a/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid%3DNlPYGDDZTPCnnTwp1yZf5w%26cb_client%3Dlu.gallery.gps%26w%3D160%26h%3D106%26yaw%3D186.75658%26pitch%3D0%26thumbfov%3D100&ik=CAISFk5sUFlHRERaVFBDbm5Ud3AxeVpmNXc%3D&vp=Da_BOkMVAAAAAA';
 
+const PRIMARY_DIRECTIONS_URL =
+  'https://www.google.com/maps/dir//Shri+Institute+Of+Information+Technology,+A+17+Basement+Naraina+vihar+main+road,+Goswami+Girdhari+Lal+Marg,+Block+A,+Naraina+Vihar,+Naraina,+New+Delhi,+Delhi+110028/@28.6316204,77.1382926,14z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x390d033009543713:0x2d8e5262b562d5a0!2m2!1d77.1359465!2d28.6266978?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D';
+
 export const CLINIC_CONFIG: ClinicConfig = {
   clinicName: 'Dr. Archana Sharma – Naraina Dental Centre',
   shortBrandName: 'Dr. Archana Sharma',
@@ -73,22 +76,32 @@ export const CLINIC_CONFIG: ClinicConfig = {
   branches: [
     {
       id: 'primary-naraina-vihar',
-      label: 'Primary Branch',
+      label: 'Primary Branch · Naraina Vihar',
       name: 'Dr. Archana Sharma – Naraina Dental Centre',
       address: 'A-17 B2, Shindi Colony, Naraina Vihar, Naraina, New Delhi, Delhi – 110028, India',
       locality: 'Naraina Vihar',
       phone: '+91-9811759289',
-      googleMapsUrl: SUPPLIED_GOOGLE_MAPS_URL,
+      established: 'Estd. 2001',
+      registrationNumber: 'Reg. No. A 317 (DCI Certified)',
+      imageUrl: '/src/assets/clinic/branch1_naraina_vihar_glass_entrance_reception.jpg',
+      imageAlt: 'Glass entrance and modern reception lounge at Dr. Archana Sharma Dental Clinic in Naraina Vihar, New Delhi',
+      imageFit: 'cover',
+      googleMapsUrl: PRIMARY_DIRECTIONS_URL,
       googleMapsEmbedUrl: '',
     },
     {
       id: 'second-naraina',
-      label: 'Second Branch',
-      name: 'Dr. Archana Sharma – Naraina Dental Centre (Branch 2)',
+      label: 'Second Branch · Naraina',
+      name: 'Naraina Dental Center — Dr. Archana Sharma (Branch 2)',
       address: 'WZ-435 A, Naraina, New Delhi, Delhi – 110028, India',
       locality: 'Naraina',
       phone: '+91-9811759289',
-      googleMapsUrl: '', // Branch-specific Google Maps link pending confirmation
+      established: 'Estd. 2001',
+      registrationNumber: 'Reg. No. A 317 (DCI Certified)',
+      imageUrl: '/src/assets/clinic/dr_archana_sharma_25_years_excellence_portrait.jpg',
+      imageAlt: 'Dr. Archana Sharma 25 Years of Excellence clinic display poster at Naraina Dental Center, WZ-435 A, Naraina',
+      imageFit: 'contain',
+      googleMapsUrl: '', // Second branch Google Maps link will be added once provided
       googleMapsEmbedUrl: '',
     },
   ],
@@ -107,11 +120,11 @@ export const CLINIC_CONFIG: ClinicConfig = {
     whatsappNumber: CLINIC_WHATSAPP_NUMBER,
     whatsappPrefilledMessage: WHATSAPP_PREFILLED_MESSAGE,
     email: 'drarchanasharma24@gmail.com',
-    timings: 'Monday to Saturday: 9:30 AM – 8:00 PM',
-    sundayStatus: 'Sunday: Closed',
+    timings: 'Monday to Saturday: 10:00 AM – 2:00 PM & 4:00 PM – 8:00 PM',
+    sundayStatus: 'Sunday: Closed (Both Branches)',
   },
   maps: {
-    googleMapsUrl: SUPPLIED_GOOGLE_MAPS_URL,
+    googleMapsUrl: PRIMARY_DIRECTIONS_URL,
     googleMapsEmbedUrl: '',
     googleBusinessProfileUrl: SUPPLIED_GOOGLE_MAPS_URL,
   },
@@ -120,15 +133,16 @@ export const CLINIC_CONFIG: ClinicConfig = {
     photoIsPlaceholder: false,
     profession: 'Dental Surgeon',
     experience: '25+ Years',
+    established: '2001',
     introduction:
-      'Dr. Archana Sharma is a Dental Surgeon with over 25 years of experience serving patients at Naraina Dental Centre in Naraina Vihar and Naraina, New Delhi.',
+      'Dr. Archana Sharma (B.D.S.) is a Dental Surgeon with over 25 years of clinical experience (established 2001), serving patients at Naraina Dental Centre across two branches in Naraina Vihar and Naraina, New Delhi.',
     biography:
-      'Over 25 years of clinical dental experience serving individuals and families across Naraina Vihar, Naraina, and nearby New Delhi neighbourhoods with patient-focused dental care.',
-    qualifications: 'Verified clinical credentials available upon consultation at Naraina Dental Centre.',
-    registrationNumber: 'Dental Council registration details maintained at Naraina Dental Centre.',
-    specialization: 'General, Preventive & Restorative Dentistry (25+ Years Experience).',
+      'Established in 2001, Dr. Archana Sharma (B.D.S., DCI Reg. No. A 317) brings over 25 years of clinical dental experience serving individuals and families across Naraina Vihar (A-17 B2, Shindi Colony) and Naraina (WZ-435 A), New Delhi with patient-focused dental care.',
+    qualifications: 'B.D.S.',
+    registrationNumber: 'A 317 (DCI Certified)',
+    specialization: 'General, Preventive & Restorative Dentistry (Estd. 2001 · 25+ Years Experience).',
     awardsAndCertifications:
-      'Clinical recognitions and certificates displayed at Naraina Dental Centre.',
+      'DCI Certified Dental Surgeon (Reg. No. A 317) · 25 Years of Excellence milestone.',
     areasOfInterest: [
       'Preventive & General Dentistry',
       'Restorative Dental Care',
@@ -150,5 +164,5 @@ export const CLINIC_CONFIG: ClinicConfig = {
   },
 };
 
-export const HERO_VISUAL_PATH = '/src/assets/clinic/dr_archana_sharma_clinic_cabin_consultation.jpg';
-export const HERO_VISUAL_WEBP = '/src/assets/clinic/dr_archana_sharma_clinic_cabin_consultation.webp';
+export const HERO_VISUAL_PATH = '/src/assets/clinic/branch1_naraina_vihar_glass_entrance_reception.jpg';
+export const HERO_VISUAL_WEBP = '/src/assets/clinic/branch1_naraina_vihar_glass_entrance_reception.jpg';

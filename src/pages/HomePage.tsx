@@ -34,15 +34,15 @@ import { trackEvent } from '../utils/analytics';
 
 const TRUST_PILLARS = [
   {
-    value: '25+ Years',
+    value: 'Estd. 2001 · 25+ Yrs',
     label: 'Clinical Experience',
-    detail: 'Serving families with attentive dentistry',
+    detail: 'Serving Naraina families since 2001',
     icon: Award,
   },
   {
-    value: 'Dental Surgeon',
-    label: 'Dr. Archana Sharma',
-    detail: 'Personal, unhurried clinical consultations',
+    value: 'Dr. Archana Sharma',
+    label: 'B.D.S. · Dental Surgeon',
+    detail: 'Reg. No. A 317 (DCI Certified)',
     icon: Stethoscope,
   },
   {
@@ -54,7 +54,7 @@ const TRUST_PILLARS = [
   {
     value: 'Naraina, Delhi',
     label: 'Two Clinic Branches',
-    detail: 'Naraina Vihar & WZ-435 A, Naraina',
+    detail: 'Naraina Vihar (A-17 B2) & WZ-435 A, Naraina',
     icon: MapPin,
   },
 ];
@@ -91,20 +91,20 @@ const WHY_CHOOSE_CARDS = [
     icon: FileText,
   },
   {
-    title: 'Monday to Saturday Evening Hours',
+    title: 'Morning & Evening Clinic Hours (Mon–Sat)',
     description:
-      'Conveniently open 9:30 AM to 8:00 PM Monday through Saturday with direct phone, WhatsApp, and online enquiry booking.',
+      'Open Monday through Saturday from 10:00 AM to 2:00 PM and 4:00 PM to 8:00 PM (Sunday closed at both branches) with phone, WhatsApp, and online enquiry booking.',
     icon: Clock,
   },
 ];
 
 const FACILITY_PREVIEW_PHOTOS = [
-  CLINIC_PHOTOS.clinicOrangeOperatory,
-  CLINIC_PHOTOS.clinicReceptionCabin,
-  CLINIC_PHOTOS.treatmentChair3,
-  CLINIC_PHOTOS.operatoryChair1,
-  CLINIC_PHOTOS.operatoryTeal2,
-  CLINIC_PHOTOS.operatoryChair4,
+  CLINIC_PHOTOS.branch1ExteriorSignage,
+  CLINIC_PHOTOS.branch1WaitingLounge,
+  CLINIC_PHOTOS.branch1ConsultationCabin,
+  CLINIC_PHOTOS.branch1TreatmentOperatory,
+  CLINIC_PHOTOS.branch2ConsultationDesk,
+  CLINIC_PHOTOS.branch2OperatoryChair,
 ];
 
 export function HomePage() {
@@ -189,11 +189,11 @@ export function HomePage() {
                 <div className="overflow-hidden rounded-3xl border border-[#123B63]/10 bg-white clinic-hero-shadow">
                   <div className="aspect-video w-full overflow-hidden bg-[#F4F8FC]">
                     <ClinicImage
-                      src={CLINIC_PHOTOS.cabinConsultation.jpgSrc}
-                      webpSrc={CLINIC_PHOTOS.cabinConsultation.webpSrc}
-                      alt={CLINIC_PHOTOS.cabinConsultation.alt}
-                      width={CLINIC_PHOTOS.cabinConsultation.width}
-                      height={CLINIC_PHOTOS.cabinConsultation.height}
+                      src={CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc}
+                      webpSrc={CLINIC_PHOTOS.branch1GlassEntrance.webpSrc}
+                      alt={CLINIC_PHOTOS.branch1GlassEntrance.alt}
+                      width={CLINIC_PHOTOS.branch1GlassEntrance.width}
+                      height={CLINIC_PHOTOS.branch1GlassEntrance.height}
                       fit="cover"
                       loading="eager"
                       sizes="(max-width: 1024px) 100vw, 50vw"
@@ -202,23 +202,23 @@ export function HomePage() {
                   <div className="px-6 py-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#123B63]/10">
                     <div>
                       <p className="text-xs font-semibold text-[#21A6A1]">
-                        Authentic Clinic Environment
+                        {CLINIC_PHOTOS.branch1GlassEntrance.branchNote}
                       </p>
                       <p className="text-sm font-medium text-[#123B63]">
-                        Dr. Archana Sharma · Consultation Cabin &amp; Dental Operatory
+                        {CLINIC_PHOTOS.branch1GlassEntrance.title}
                       </p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       <button
                         type="button"
-                        onClick={() => openPhotoById(CLINIC_PHOTOS.cabinConsultation.id)}
+                        onClick={() => openPhotoById(CLINIC_PHOTOS.branch1GlassEntrance.id)}
                         className="text-xs font-semibold text-[#2477B8] hover:underline whitespace-nowrap"
                       >
                         Enlarge Photo
                       </button>
-                      {CLINIC_CONFIG.maps.googleMapsUrl && (
+                      {CLINIC_CONFIG.maps.googleBusinessProfileUrl && (
                         <a
-                          href={CLINIC_CONFIG.maps.googleMapsUrl}
+                          href={CLINIC_CONFIG.maps.googleBusinessProfileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#123B63] hover:text-[#2477B8] whitespace-nowrap"
@@ -290,11 +290,12 @@ export function HomePage() {
                 About the Doctor
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#123B63]">
-                Dr. Archana Sharma
+                Dr. Archana Sharma ({CLINIC_CONFIG.doctorProfile.qualifications})
               </h2>
               <p className="mt-2 text-base font-medium text-[#2477B8]">
-                {CLINIC_CONFIG.doctorProfile.profession} · {CLINIC_CONFIG.doctorProfile.experience}{' '}
-                Experience
+                {CLINIC_CONFIG.doctorProfile.profession} · Reg. No.{' '}
+                {CLINIC_CONFIG.doctorProfile.registrationNumber} · Estd.{' '}
+                {CLINIC_CONFIG.doctorProfile.established}
               </p>
               <p className="mt-5 text-base leading-relaxed text-[#243447]">
                 {CLINIC_CONFIG.doctorProfile.introduction}
@@ -511,7 +512,7 @@ export function HomePage() {
               </p>
             </div>
             <BranchCards />
-            {CLINIC_CONFIG.maps.googleMapsUrl && (
+            {CLINIC_CONFIG.maps.googleBusinessProfileUrl && (
               <div className="mt-6 rounded-2xl border border-[#123B63]/10 bg-white px-6 py-4 clinic-card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p className="text-sm text-[#243447]">
                   <strong className="font-semibold text-[#123B63]">
@@ -520,7 +521,7 @@ export function HomePage() {
                   Explore Primary Branch clinic imagery directly on Google Maps.
                 </p>
                 <a
-                  href={CLINIC_CONFIG.maps.googleMapsUrl}
+                  href={CLINIC_CONFIG.maps.googleBusinessProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#123B63] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#2477B8] transition-colors whitespace-nowrap shrink-0 min-h-[42px]"
@@ -728,7 +729,7 @@ export function HomePage() {
               </h2>
               <p className="mt-3 text-base text-white/80 leading-relaxed">
                 Submit an online appointment enquiry, call {CLINIC_CONFIG.contact.phone}, or chat on
-                WhatsApp Monday through Saturday (9:30 AM – 8:00 PM).
+                WhatsApp Monday through Saturday (10:00 AM – 2:00 PM &amp; 4:00 PM – 8:00 PM).
               </p>
             </div>
 

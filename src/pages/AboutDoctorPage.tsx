@@ -13,14 +13,14 @@ import { WhatsAppButton } from '../components/WhatsAppAction';
 import { trackEvent } from '../utils/analytics';
 
 const ABOUT_CLINIC_ENVIRONMENT = [
-  CLINIC_PHOTOS.cabinConsultation,
-  CLINIC_PHOTOS.clinicReceptionCabin,
-  CLINIC_PHOTOS.clinicOrangeOperatory,
-  CLINIC_PHOTOS.treatmentChair3,
-  CLINIC_PHOTOS.operatoryChair1,
-  CLINIC_PHOTOS.operatoryTeal2,
-  CLINIC_PHOTOS.operatoryChair4,
-  CLINIC_PHOTOS.clinicTeamPoster,
+  CLINIC_PHOTOS.branch1ConsultationCabin,
+  CLINIC_PHOTOS.branch1TreatmentOperatory,
+  CLINIC_PHOTOS.branch1GlassEntrance,
+  CLINIC_PHOTOS.branch1WaitingLounge,
+  CLINIC_PHOTOS.branch2ConsultationDesk,
+  CLINIC_PHOTOS.branch2OperatoryChair,
+  CLINIC_PHOTOS.branch2ReceptionWaiting,
+  CLINIC_PHOTOS.carePhilosophy,
 ];
 
 export function AboutDoctorPage() {
@@ -70,31 +70,31 @@ export function AboutDoctorPage() {
               </div>
 
               <div className="overflow-hidden rounded-3xl border border-[#123B63]/10 bg-white clinic-card-shadow">
-                <div className="aspect-video w-full overflow-hidden bg-[#F4F8FC]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#F4F8FC]">
                   <ClinicImage
-                    src={CLINIC_PHOTOS.clinicReceptionCabin.jpgSrc}
-                    webpSrc={CLINIC_PHOTOS.clinicReceptionCabin.webpSrc}
-                    alt={CLINIC_PHOTOS.clinicReceptionCabin.alt}
-                    width={CLINIC_PHOTOS.clinicReceptionCabin.width}
-                    height={CLINIC_PHOTOS.clinicReceptionCabin.height}
+                    src={CLINIC_PHOTOS.branch1ConsultationCabin.jpgSrc}
+                    webpSrc={CLINIC_PHOTOS.branch1ConsultationCabin.webpSrc}
+                    alt={CLINIC_PHOTOS.branch1ConsultationCabin.alt}
+                    width={CLINIC_PHOTOS.branch1ConsultationCabin.width}
+                    height={CLINIC_PHOTOS.branch1ConsultationCabin.height}
                     fit="cover"
                     loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 40vw"
                   />
                 </div>
                 <p className="px-5 py-3.5 text-xs text-[#667085] border-t border-[#123B63]/10">
-                  {CLINIC_PHOTOS.clinicReceptionCabin.caption}
+                  {CLINIC_PHOTOS.branch1ConsultationCabin.caption}
                 </p>
               </div>
             </div>
 
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#21A6A1]">
-                {CLINIC_CONFIG.doctorProfile.profession} · {CLINIC_CONFIG.doctorProfile.experience}{' '}
-                Experience
+                {CLINIC_CONFIG.doctorProfile.profession} · {CLINIC_CONFIG.doctorProfile.qualifications}{' '}
+                · Estd. {CLINIC_CONFIG.doctorProfile.established}
               </p>
               <h1 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#123B63]">
-                Dr. Archana Sharma
+                Dr. Archana Sharma ({CLINIC_CONFIG.doctorProfile.qualifications})
               </h1>
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#243447]">
                 {CLINIC_CONFIG.doctorProfile.introduction}

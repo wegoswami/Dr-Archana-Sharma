@@ -25,12 +25,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '4 min read',
     excerpt:
       'Routine dental examinations help spot small changes in enamel and gums before they develop into uncomfortable emergencies.',
-    featuredImage: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
-    featuredImageWebp: CLINIC_PHOTOS.cabinConsultation.webpSrc,
-    featuredImageWidth: CLINIC_PHOTOS.cabinConsultation.width,
-    featuredImageHeight: CLINIC_PHOTOS.cabinConsultation.height,
-    featuredImageFit: CLINIC_PHOTOS.cabinConsultation.fitMode,
-    featuredImageAlt: CLINIC_PHOTOS.cabinConsultation.alt,
+    featuredImage: CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc,
+    featuredImageWebp: CLINIC_PHOTOS.branch1GlassEntrance.webpSrc,
+    featuredImageWidth: CLINIC_PHOTOS.branch1GlassEntrance.width,
+    featuredImageHeight: CLINIC_PHOTOS.branch1GlassEntrance.height,
+    featuredImageFit: CLINIC_PHOTOS.branch1GlassEntrance.fitMode,
+    featuredImageAlt: CLINIC_PHOTOS.branch1GlassEntrance.alt,
     sections: [
       {
         heading: 'Early Detection Saves Natural Tooth Structure',
@@ -232,12 +232,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '4 min read',
     excerpt:
       'Helping children build gentle brushing habits early sets up lifelong comfort with oral care and dental visits.',
-    featuredImage: CLINIC_PHOTOS.operatoryTeal2.jpgSrc,
-    featuredImageWebp: CLINIC_PHOTOS.operatoryTeal2.webpSrc,
-    featuredImageWidth: CLINIC_PHOTOS.operatoryTeal2.width,
-    featuredImageHeight: CLINIC_PHOTOS.operatoryTeal2.height,
-    featuredImageFit: CLINIC_PHOTOS.operatoryTeal2.fitMode,
-    featuredImageAlt: CLINIC_PHOTOS.operatoryTeal2.alt,
+    featuredImage: CLINIC_PHOTOS.branch1WaitingLounge.jpgSrc,
+    featuredImageWebp: CLINIC_PHOTOS.branch1WaitingLounge.webpSrc,
+    featuredImageWidth: CLINIC_PHOTOS.branch1WaitingLounge.width,
+    featuredImageHeight: CLINIC_PHOTOS.branch1WaitingLounge.height,
+    featuredImageFit: CLINIC_PHOTOS.branch1WaitingLounge.fitMode,
+    featuredImageAlt: CLINIC_PHOTOS.branch1WaitingLounge.alt,
     sections: [
       {
         heading: 'Start Brushing Gently With Supervision',
@@ -275,12 +275,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '4 min read',
     excerpt:
       'Even diligent brushing leaves small pockets of plaque that harden into tartar—here is how professional scaling helps.',
-    featuredImage: CLINIC_PHOTOS.servicesBanner.jpgSrc,
-    featuredImageWebp: CLINIC_PHOTOS.servicesBanner.webpSrc,
-    featuredImageWidth: CLINIC_PHOTOS.servicesBanner.width,
-    featuredImageHeight: CLINIC_PHOTOS.servicesBanner.height,
-    featuredImageFit: CLINIC_PHOTOS.servicesBanner.fitMode,
-    featuredImageAlt: CLINIC_PHOTOS.servicesBanner.alt,
+    featuredImage: CLINIC_PHOTOS.branch2OperatoryChair.jpgSrc,
+    featuredImageWebp: CLINIC_PHOTOS.branch2OperatoryChair.webpSrc,
+    featuredImageWidth: CLINIC_PHOTOS.branch2OperatoryChair.width,
+    featuredImageHeight: CLINIC_PHOTOS.branch2OperatoryChair.height,
+    featuredImageFit: CLINIC_PHOTOS.branch2OperatoryChair.fitMode,
+    featuredImageAlt: CLINIC_PHOTOS.branch2OperatoryChair.alt,
     sections: [
       {
         heading: 'Plaque vs. Tartar (Calculus)',

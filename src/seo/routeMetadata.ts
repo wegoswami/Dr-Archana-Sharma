@@ -35,7 +35,7 @@ const SECOND_ADDRESS = {
   addressCountry: 'IN',
 };
 const PRIMARY_MAPS_URL =
-  'https://www.google.com/local/place/fid/0x390d032bf1b7e9bf:0x796609a713876b1a/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid%3DNlPYGDDZTPCnnTwp1yZf5w%26cb_client%3Dlu.gallery.gps%26w%3D160%26h%3D106%26yaw%3D186.75658%26pitch%3D0%26thumbfov%3D100&ik=CAISFk5sUFlHRERaVFBDbm5Ud3AxeVpmNXc%3D&vp=Da_BOkMVAAAAAA';
+  'https://www.google.com/maps/dir//Shri+Institute+Of+Information+Technology,+A+17+Basement+Naraina+vihar+main+road,+Goswami+Girdhari+Lal+Marg,+Block+A,+Naraina+Vihar,+Naraina,+New+Delhi,+Delhi+110028/@28.6316204,77.1382926,14z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x390d033009543713:0x2d8e5262b562d5a0!2m2!1d77.1359465!2d28.6266978?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D';
 
 function buildDentistEntity(siteDomain: string) {
   return {
@@ -43,18 +43,19 @@ function buildDentistEntity(siteDomain: string) {
     '@id': `${siteDomain}/#dentist`,
     name: CLINIC_NAME,
     url: `${siteDomain}/`,
-    image: `${siteDomain}${CLINIC_PHOTOS.cabinConsultation.jpgSrc}`,
+    image: `${siteDomain}${CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc}`,
     telephone: PHONE,
     email: EMAIL,
     medicalSpecialty: 'Dentistry',
     description:
-      'Dental clinic led by Dr. Archana Sharma (Dental Surgeon with 25+ years of experience) serving patients across Naraina Vihar and Naraina, New Delhi.',
+      'Dental clinic established in 2001 and led by Dr. Archana Sharma (B.D.S., Dental Surgeon, DCI Reg. No. A 317, 25+ years experience) serving Naraina Vihar and Naraina, New Delhi.',
+    foundingDate: '2001',
     address: PRIMARY_ADDRESS,
     hasMap: PRIMARY_MAPS_URL,
     department: [
       {
         '@type': 'Dentist',
-        name: 'Dr. Archana Sharma – Naraina Dental Centre (Branch 2)',
+        name: 'Naraina Dental Center — Dr. Archana Sharma (Branch 2)',
         telephone: PHONE,
         address: SECOND_ADDRESS,
       },
@@ -63,7 +64,13 @@ function buildDentistEntity(siteDomain: string) {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:30',
+        opens: '10:00',
+        closes: '14:00',
+      },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '16:00',
         closes: '20:00',
       },
     ],
@@ -84,9 +91,10 @@ function buildDoctorEntity(siteDomain: string) {
     '@type': 'Person',
     '@id': `${siteDomain}/#doctor`,
     name: DOCTOR_NAME,
-    jobTitle: 'Dental Surgeon',
+    honorificSuffix: 'B.D.S.',
+    jobTitle: 'Dental Surgeon (DCI Certified, Reg. No. A 317)',
     description:
-      'Dental Surgeon with over 25 years of clinical experience serving patients at Naraina Dental Centre in Naraina Vihar and Naraina, New Delhi.',
+      'Dr. Archana Sharma (B.D.S., DCI Reg. No. A 317) is a Dental Surgeon established since 2001 with over 25 years of clinical experience at Naraina Dental Centre in Naraina Vihar and Naraina, New Delhi.',
     image: `${siteDomain}${CLINIC_PHOTOS.doctorExcellencePortrait.jpgSrc}`,
     worksFor: { '@id': `${siteDomain}/#dentist` },
   };
@@ -163,7 +171,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
       description,
       canonicalPath: '/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc,
       found: true,
       structuredData: buildGraph(
         '/',
@@ -219,7 +227,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
       description,
       canonicalPath: '/dental-treatments/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.clinicOrangeOperatory.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1TreatmentOperatory.jpgSrc,
       found: true,
       structuredData: buildGraph(
         '/dental-treatments/',
@@ -255,7 +263,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
         description: treatment.seoDescription,
         canonicalPath: `/dental-treatments/${treatment.slug}/`,
         ogType: 'website',
-        ogImagePath: CLINIC_PHOTOS.clinicOrangeOperatory.jpgSrc,
+        ogImagePath: CLINIC_PHOTOS.branch1TreatmentOperatory.jpgSrc,
         found: true,
         structuredData: buildGraph(
           `/dental-treatments/${treatment.slug}/`,
@@ -323,7 +331,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
       description,
       canonicalPath: '/gallery/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.clinicReceptionCabin.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1WaitingLounge.jpgSrc,
       found: true,
       structuredData: buildGraph(
         '/gallery/',
@@ -347,7 +355,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
       description,
       canonicalPath: '/reviews/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc,
       found: true,
       structuredData: buildGraph(
         '/reviews/',
@@ -372,7 +380,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
       description,
       canonicalPath: '/blog/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc,
       found: true,
       structuredData: buildGraph(
         '/blog/',
@@ -444,7 +452,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
       description,
       canonicalPath: '/appointment/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1ConsultationCabin.jpgSrc,
       found: true,
       structuredData: buildGraph(
         '/appointment/',
@@ -463,13 +471,13 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   if (path === '/contact/') {
     const title = 'Contact Naraina Dental Centre | Dr. Archana Sharma, Delhi';
     const description =
-      'Contact Dr. Archana Sharma across Naraina Vihar (A-17 B2) & Naraina (WZ-435 A). Open Mon–Sat 9:30 AM–8:00 PM. Call or WhatsApp +91-9811759289 today.';
+      'Contact Dr. Archana Sharma across Naraina Vihar (A-17 B2) & Naraina (WZ-435 A). Open Mon–Sat 10 AM–2 PM & 4–8 PM (Sun Closed). Call +91-9811759289.';
     return {
       title,
       description,
       canonicalPath: '/contact/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.clinicReceptionCabin.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc,
       found: true,
       structuredData: buildGraph(
         '/contact/',
@@ -494,7 +502,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
       description,
       canonicalPath: '/privacy-policy/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc,
       found: true,
       structuredData: buildGraph('/privacy-policy/', title, description, [], [
         { name: 'Home', path: '/' },
@@ -512,7 +520,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
       description,
       canonicalPath: '/terms-and-conditions/',
       ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      ogImagePath: CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc,
       found: true,
       structuredData: buildGraph('/terms-and-conditions/', title, description, [], [
         { name: 'Home', path: '/' },
@@ -530,7 +538,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
     description: notFoundDescription,
     canonicalPath: path,
     ogType: 'website',
-    ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+    ogImagePath: CLINIC_PHOTOS.branch1GlassEntrance.jpgSrc,
     noindex: true,
     found: false,
     structuredData: buildGraph(path, notFoundTitle, notFoundDescription),

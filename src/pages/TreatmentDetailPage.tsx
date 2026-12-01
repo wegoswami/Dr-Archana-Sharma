@@ -13,18 +13,18 @@ import { trackEvent } from '../utils/analytics';
 import { NotFoundPage } from './NotFoundPage';
 
 const CLINIC_SETTING_PHOTOS: ClinicPhotoAsset[] = [
-  CLINIC_PHOTOS.cabinConsultation,
-  CLINIC_PHOTOS.clinicOrangeOperatory,
-  CLINIC_PHOTOS.clinicReceptionCabin,
+  CLINIC_PHOTOS.branch1TreatmentOperatory,
+  CLINIC_PHOTOS.branch2OperatoryChair,
+  CLINIC_PHOTOS.branch1ConsultationCabin,
+  CLINIC_PHOTOS.branch2ConsultationDesk,
+  CLINIC_PHOTOS.branch2SuctionUnit,
   CLINIC_PHOTOS.treatmentChair3,
   CLINIC_PHOTOS.operatoryChair1,
-  CLINIC_PHOTOS.operatoryTeal2,
-  CLINIC_PHOTOS.operatoryChair4,
 ];
 
 function getEnvironmentPhotoForTreatment(slug: string): ClinicPhotoAsset {
   const index = TREATMENTS.findIndex((item) => item.slug === slug);
-  if (index < 0) return CLINIC_PHOTOS.cabinConsultation;
+  if (index < 0) return CLINIC_PHOTOS.branch1TreatmentOperatory;
   return CLINIC_SETTING_PHOTOS[index % CLINIC_SETTING_PHOTOS.length];
 }
 
@@ -103,7 +103,7 @@ export function TreatmentDetailPage() {
                   className={`${
                     environmentPhoto.aspectClass === 'aspect-video'
                       ? 'aspect-video'
-                      : 'aspect-square'
+                      : 'aspect-[4/3]'
                   } w-full overflow-hidden bg-[#F4F8FC]`}
                 >
                   <ClinicImage

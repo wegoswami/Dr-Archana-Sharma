@@ -5,6 +5,7 @@ export const GALLERY_ITEMS: GalleryItem[] = ALL_CLINIC_PHOTOS.map((photo) => ({
   id: photo.id,
   title: photo.title,
   category: photo.category,
+  branch: photo.branch,
   imageUrl: photo.jpgSrc,
   webpUrl: photo.webpSrc,
   width: photo.width,

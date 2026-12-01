@@ -392,18 +392,19 @@ ${urlEntries}
 > Dental Clinic / Dental Surgeon serving Naraina Vihar, Naraina, and New Delhi, India.
 
 ## Doctor & Practice Overview
-- Doctor: Dr. Archana Sharma (Dental Surgeon, 25+ years of clinical experience)
+- Doctor: Dr. Archana Sharma (B.D.S., Dental Surgeon, DCI Reg. No. A 317)
+- Established: 2001 (25+ years of clinical experience)
 - Clinic Name: Dr. Archana Sharma – Naraina Dental Centre
 - Primary Website: ${SITE_DOMAIN}/
 - Phone & WhatsApp: +91-9811759289
 - Email: drarchanasharma24@gmail.com
-- Opening Hours: Monday to Saturday: 9:30 AM – 8:00 PM (Sunday: Closed)
+- Opening Hours: Monday to Saturday: 10:00 AM – 2:00 PM & 4:00 PM – 8:00 PM (Sunday: Closed at both branches)
 
 ## Clinic Branches
 1. Primary Branch – Dr. Archana Sharma – Naraina Dental Centre
    Address: A-17 B2, Shindi Colony, Naraina Vihar, Naraina, New Delhi, Delhi – 110028, India
    Phone: +91-9811759289
-2. Second Branch – Dr. Archana Sharma – Naraina Dental Centre (Branch 2)
+2. Second Branch – Naraina Dental Center — Dr. Archana Sharma (Branch 2)
    Address: WZ-435 A, Naraina, New Delhi, Delhi – 110028, India
    Phone: +91-9811759289
 
@@ -442,14 +443,14 @@ ${urlEntries}
 
     res.send(`# Dr. Archana Sharma – Naraina Dental Centre (Complete Clinic Reference)
 
-> Dental Surgeon with 25+ years of clinical experience serving Naraina Vihar, Naraina, and New Delhi, India.
+> Dental Surgeon (B.D.S., DCI Reg. No. A 317) established in 2001 with 25+ years of clinical experience serving Naraina Vihar, Naraina, and New Delhi, India.
 
 ## Verified Clinic Contact & Hours
 - Clinic Name: Dr. Archana Sharma – Naraina Dental Centre
-- Doctor: Dr. Archana Sharma (Dental Surgeon, 25+ years experience)
+- Doctor: Dr. Archana Sharma (B.D.S., Dental Surgeon, DCI Reg. No. A 317, Estd. 2001)
 - Phone & WhatsApp: +91-9811759289
 - Email: drarchanasharma24@gmail.com
-- Hours: Monday to Saturday, 9:30 AM – 8:00 PM (Sunday: Closed)
+- Hours: Monday to Saturday: 10:00 AM – 2:00 PM & 4:00 PM – 8:00 PM (Sunday: Closed at both branches)
 - Primary Branch Address: A-17 B2, Shindi Colony, Naraina Vihar, Naraina, New Delhi, Delhi – 110028, India
 - Second Branch Address: WZ-435 A, Naraina, New Delhi, Delhi – 110028, India
 

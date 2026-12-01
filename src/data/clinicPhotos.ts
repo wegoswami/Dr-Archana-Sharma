@@ -1,14 +1,17 @@
+import { GalleryCategory } from '../types/clinic';
+
+export type PhotoBranchAttribution =
+  | 'Primary Branch (Naraina Vihar)'
+  | 'Second Branch (WZ-435 A, Naraina)'
+  | 'Clinic Identity & Education';
+
 export interface ClinicPhotoAsset {
   id: string;
   order: number;
   title: string;
-  category:
-    | 'Consultation & Cabin'
-    | 'Doctor Portrait'
-    | 'Treatment Rooms'
-    | 'Clinic Philosophy & Team'
-    | 'Services Overview';
-  webpSrc: string;
+  category: GalleryCategory;
+  branch: PhotoBranchAttribution;
+  webpSrc?: string;
   jpgSrc: string;
   width: number;
   height: number;
@@ -20,75 +23,210 @@ export interface ClinicPhotoAsset {
 }
 
 export const CLINIC_PHOTOS: Record<string, ClinicPhotoAsset> = {
-  cabinConsultation: {
-    id: 'cabin-consultation',
+  // === PRIMARY BRANCH (A-17 B2, Shindi Colony, Naraina Vihar, New Delhi – 110028) ===
+  branch1ExteriorSignage: {
+    id: 'branch1-exterior-signage',
     order: 1,
-    title: 'Dr. Archana Sharma Consultation Cabin & Operatory',
-    category: 'Consultation & Cabin',
-    webpSrc: '/src/assets/clinic/dr_archana_sharma_clinic_cabin_consultation.webp',
-    jpgSrc: '/src/assets/clinic/dr_archana_sharma_clinic_cabin_consultation.jpg',
-    width: 960,
-    height: 540,
-    aspectClass: 'aspect-video',
+    title: 'Main Exterior Branding Board — Dr. Archana Sharma',
+    category: 'Exterior & Signage',
+    branch: 'Primary Branch (Naraina Vihar)',
+    jpgSrc: '/src/assets/clinic/branch1_naraina_vihar_exterior_signage.jpg',
+    width: 1024,
+    height: 768,
+    aspectClass: 'aspect-[4/3]',
     fitMode: 'cover',
-    alt: 'Dr. Archana Sharma seated at her consultation desk beside a dental operatory chair and clinical cabinetry at Naraina Dental Centre',
+    alt: 'Main exterior signboard for Dr. Archana Sharma Dental Clinic highlighting Estd. 2001, Expert Care for a Healthy Smile, and +91 9811759289',
     caption:
-      'Dr. Archana Sharma in her clinical consultation cabin alongside the dental chair and sterilization cabinetry.',
-    branchNote: 'Naraina Dental Centre – Actual Clinic Photograph',
+      'Main clinic signboard highlighting establishment heritage (Estd. 2001) and direct contact details.',
+    branchNote: 'Primary Branch · A-17 B2, Naraina Vihar',
   },
-  clinicReceptionCabin: {
-    id: 'clinic-reception-cabin',
+  branch1GlassEntrance: {
+    id: 'branch1-glass-entrance',
     order: 2,
-    title: 'Clinic Treatment Room & Reception Desk with Dr. Archana Sharma',
-    category: 'Consultation & Cabin',
-    webpSrc: '/src/assets/clinic/clinic_treatment_room_reception_desk.webp',
-    jpgSrc: '/src/assets/clinic/clinic_treatment_room_reception_desk.jpg',
-    width: 680,
-    height: 382,
-    aspectClass: 'aspect-video',
+    title: 'Main Glass Entrance & Reception View',
+    category: 'Reception & Waiting',
+    branch: 'Primary Branch (Naraina Vihar)',
+    jpgSrc: '/src/assets/clinic/branch1_naraina_vihar_glass_entrance_reception.jpg',
+    width: 1024,
+    height: 768,
+    aspectClass: 'aspect-[4/3]',
     fitMode: 'cover',
-    alt: 'Dr. Archana Sharma seated at the reception and consultation desk next to the dental operatory chair and visitor seating at Naraina Dental Centre',
+    alt: 'Welcoming glass entrance featuring Dr. Archana Sharma Dental Surgeon branding, recessed lighting, and bright waiting area visibility',
     caption:
-      'Clinic treatment room and reception desk with Dr. Archana Sharma ready to welcome patients.',
-    branchNote: 'Naraina Dental Centre – Actual Clinic Photograph',
+      'Welcoming glass entrance featuring clinic branding, warm decor, and clear interior visibility.',
+    branchNote: 'Primary Branch · A-17 B2, Naraina Vihar',
   },
-  clinicOrangeOperatory: {
-    id: 'clinic-orange-operatory',
+  branch1WaitingLounge: {
+    id: 'branch1-waiting-lounge',
     order: 3,
-    title: 'Clinic Treatment Room & Full Dental Equipment Setup',
-    category: 'Treatment Rooms',
-    webpSrc: '/src/assets/clinic/clinic_orange_operatory_equipment.webp',
-    jpgSrc: '/src/assets/clinic/clinic_orange_operatory_equipment.jpg',
-    width: 680,
-    height: 343,
-    aspectClass: 'aspect-video',
+    title: 'Main Waiting Sofa & Ambient Lighting',
+    category: 'Reception & Waiting',
+    branch: 'Primary Branch (Naraina Vihar)',
+    jpgSrc: '/src/assets/clinic/branch1_naraina_vihar_waiting_lounge_sofa.jpg',
+    width: 1024,
+    height: 768,
+    aspectClass: 'aspect-[4/3]',
     fitMode: 'cover',
-    alt: 'Wide interior view of Naraina Dental Centre treatment room showing dental chair, delivery unit, compressor, cabinetry, and consultation desk',
+    alt: 'Modern patient waiting lounge with white cushioned sofa, floor lamp, side table, and calm wall artwork at Naraina Vihar clinic',
     caption:
-      'Clinic treatment room and dental equipment view showing the operatory chair, delivery unit, and consultation desk.',
-    branchNote: 'Naraina Dental Centre – Actual Operatory Photograph',
+      'Comfortable, calm, and neatly arranged patient waiting lounge in Naraina Vihar.',
+    branchNote: 'Primary Branch · A-17 B2, Naraina Vihar',
   },
+  branch1VisitorChair: {
+    id: 'branch1-visitor-chair',
+    order: 4,
+    title: 'Visitor Accent Chair & Entrance Corner',
+    category: 'Reception & Waiting',
+    branch: 'Primary Branch (Naraina Vihar)',
+    jpgSrc: '/src/assets/clinic/branch1_naraina_vihar_visitor_accent_chair.jpg',
+    width: 768,
+    height: 1024,
+    aspectClass: 'aspect-[3/4]',
+    fitMode: 'cover',
+    alt: 'Upholstered visitor accent chair beside indoor greenery and patient waiting sofa at Dr. Archana Sharma Dental Clinic',
+    caption:
+      'Additional visitor seating and welcoming entrance corner for accompanying family members.',
+    branchNote: 'Primary Branch · A-17 B2, Naraina Vihar',
+  },
+  branch1ConsultationCabin: {
+    id: 'branch1-consultation-cabin',
+    order: 5,
+    title: 'Consultation Desk & Patient Discussion Area',
+    category: 'Consultation & Cabin',
+    branch: 'Primary Branch (Naraina Vihar)',
+    jpgSrc: '/src/assets/clinic/branch1_naraina_vihar_consultation_cabin.jpg',
+    width: 768,
+    height: 1024,
+    aspectClass: 'aspect-[3/4]',
+    fitMode: 'cover',
+    alt: 'Private doctor consultation cabin with white desk, tooth anatomy chart, 25 Years of Excellence framed portrait, and patient seating',
+    caption:
+      'Dedicated consultation desk equipped with tooth anatomy charts and professional credentials.',
+    branchNote: 'Primary Branch · A-17 B2, Naraina Vihar',
+  },
+  branch1TreatmentOperatory: {
+    id: 'branch1-treatment-operatory',
+    order: 6,
+    title: 'Clinical Treatment Chair & Dental Operatory',
+    category: 'Treatment Rooms',
+    branch: 'Primary Branch (Naraina Vihar)',
+    jpgSrc: '/src/assets/clinic/branch1_naraina_vihar_treatment_operatory.jpg',
+    width: 768,
+    height: 1024,
+    aspectClass: 'aspect-[3/4]',
+    fitMode: 'cover',
+    alt: 'Modern dental operatory room in Naraina Vihar featuring beige treatment chair, LED lamp, wall-mounted X-ray unit, and SteriCab sterilization cabinet',
+    caption:
+      'Modern dental chair setup with wall-mounted diagnostic X-ray unit and sterilization cabinet.',
+    branchNote: 'Primary Branch · A-17 B2, Naraina Vihar',
+  },
+
+  // === SECOND BRANCH (WZ-435 A, Naraina, New Delhi – 110028) ===
   doctorExcellencePortrait: {
     id: 'doctor-excellence-portrait',
-    order: 4,
-    title: 'Dr. Archana Sharma – 25 Years of Excellence',
+    order: 7,
+    title: 'Dr. Archana Sharma – 25 Years of Excellence Display Board',
     category: 'Doctor Portrait',
+    branch: 'Second Branch (WZ-435 A, Naraina)',
     webpSrc: '/src/assets/clinic/dr_archana_sharma_25_years_excellence_portrait.webp',
     jpgSrc: '/src/assets/clinic/dr_archana_sharma_25_years_excellence_portrait.jpg',
     width: 1024,
     height: 1280,
     aspectClass: 'aspect-[4/5]',
     fitMode: 'contain',
-    alt: 'Official 25 Years of Excellence portrait greeting card featuring Dr. Archana Sharma of Naraina Dental Centre',
+    alt: 'Official 25 Years of Excellence portrait display board featuring Dr. Archana Sharma at Naraina Dental Center, WZ-435 A, Naraina',
     caption:
-      'Dr. Archana Sharma celebrating 25 years of dental care at Naraina Dental Centre.',
-    branchNote: 'Naraina Dental Centre – Verified Doctor Portrait Card',
+      'Dr. Archana Sharma 25 Years of Excellence clinic display featured on the Naraina Dental Center board.',
+    branchNote: 'Second Branch · WZ-435 A, Naraina',
   },
+  branch2ReceptionWaiting: {
+    id: 'branch2-reception-waiting',
+    order: 8,
+    title: 'Reception & Patient Waiting Area — WZ-435 A',
+    category: 'Reception & Waiting',
+    branch: 'Second Branch (WZ-435 A, Naraina)',
+    jpgSrc: '/src/assets/clinic/branch2_wz435a_reception_waiting.jpg',
+    width: 768,
+    height: 1024,
+    aspectClass: 'aspect-[3/4]',
+    fitMode: 'cover',
+    alt: 'Reception desk with patient registration records, seating bench, and Healthy Smiles Matter oral health chart at WZ-435 A Naraina branch',
+    caption:
+      'Reception desk with patient registration area, cushioned waiting bench, and oral health awareness chart.',
+    branchNote: 'Second Branch · WZ-435 A, Naraina',
+  },
+  branch2ConsultationDesk: {
+    id: 'branch2-consultation-desk',
+    order: 9,
+    title: "Doctor's Consultation Desk — WZ-435 A",
+    category: 'Consultation & Cabin',
+    branch: 'Second Branch (WZ-435 A, Naraina)',
+    jpgSrc: '/src/assets/clinic/branch2_wz435a_consultation_desk.jpg',
+    width: 768,
+    height: 1024,
+    aspectClass: 'aspect-[3/4]',
+    fitMode: 'cover',
+    alt: 'Private consultation desk with dental study models, clinical reference books, and assessment tools at WZ-435 A Naraina Dental Center',
+    caption:
+      'Private consultation desk equipped with dental study models, reference books, and patient assessment tools.',
+    branchNote: 'Second Branch · WZ-435 A, Naraina',
+  },
+  branch2OperatoryChair: {
+    id: 'branch2-operatory-chair',
+    order: 10,
+    title: 'Dental Treatment & Operatory Room — WZ-435 A',
+    category: 'Treatment Rooms',
+    branch: 'Second Branch (WZ-435 A, Naraina)',
+    jpgSrc: '/src/assets/clinic/branch2_wz435a_dental_chair_operatory.jpg',
+    width: 768,
+    height: 1024,
+    aspectClass: 'aspect-[3/4]',
+    fitMode: 'cover',
+    alt: 'Complete navy dental chair unit with overhead clinical light, wall-mounted X-ray machine, instrument tray, and suction unit at WZ-435 A Naraina',
+    caption:
+      'Complete dental chair unit with overhead light, diagnostic X-ray machine, and accessible instrument tray.',
+    branchNote: 'Second Branch · WZ-435 A, Naraina',
+  },
+  branch2SuctionUnit: {
+    id: 'branch2-suction-unit',
+    order: 11,
+    title: 'Operatory Suction Apparatus & Instrument Tray — WZ-435 A',
+    category: 'Treatment Rooms',
+    branch: 'Second Branch (WZ-435 A, Naraina)',
+    jpgSrc: '/src/assets/clinic/branch2_wz435a_operatory_suction_unit.jpg',
+    width: 1024,
+    height: 768,
+    aspectClass: 'aspect-[4/3]',
+    fitMode: 'cover',
+    alt: 'Close-up of dental operatory spittoon bowl, twin-jar suction/vacuum apparatus, ultrasonic scaler, and sterile instrument tray at WZ-435 A',
+    caption:
+      'Clinical operatory station showing dual-jar suction/vacuum apparatus, spittoon unit, and dental instrument tray.',
+    branchNote: 'Second Branch · WZ-435 A, Naraina',
+  },
+  branch2WallArt: {
+    id: 'branch2-wall-art',
+    order: 12,
+    title: 'Clinic Wall Art & Smile Awareness Decor — WZ-435 A',
+    category: 'Clinic Philosophy & Team',
+    branch: 'Second Branch (WZ-435 A, Naraina)',
+    jpgSrc: '/src/assets/clinic/branch2_wz435a_clinic_wall_art.jpg',
+    width: 768,
+    height: 1024,
+    aspectClass: 'aspect-[3/4]',
+    fitMode: 'cover',
+    alt: 'Framed dental-themed wall artwork reading Keep Your Smile Healthy inside WZ-435 A Naraina Dental Center',
+    caption:
+      'Framed dental-themed artwork promoting healthy smiles inside the WZ-435 A clinic.',
+    branchNote: 'Second Branch · WZ-435 A, Naraina',
+  },
+
+  // === MODERN OPERATORY VIEWS & CLINIC IDENTITY ===
   treatmentChair3: {
     id: 'treatment-chair-3',
-    order: 5,
+    order: 13,
     title: 'Modern Dental Treatment Room & Patient Monitor',
     category: 'Treatment Rooms',
+    branch: 'Primary Branch (Naraina Vihar)',
     webpSrc: '/src/assets/clinic/clinic_treatment_room_chair_3.webp',
     jpgSrc: '/src/assets/clinic/clinic_treatment_room_chair_3.jpg',
     width: 360,
@@ -102,9 +240,10 @@ export const CLINIC_PHOTOS: Record<string, ClinicPhotoAsset> = {
   },
   operatoryChair1: {
     id: 'operatory-chair-1',
-    order: 6,
+    order: 14,
     title: 'Dental Operatory Suite & Diagnostic Viewer',
     category: 'Treatment Rooms',
+    branch: 'Primary Branch (Naraina Vihar)',
     webpSrc: '/src/assets/clinic/clinic_operatory_chair_unit_1.webp',
     jpgSrc: '/src/assets/clinic/clinic_operatory_chair_unit_1.jpg',
     width: 360,
@@ -116,59 +255,12 @@ export const CLINIC_PHOTOS: Record<string, ClinicPhotoAsset> = {
       'Dental operatory suite with ergonomic patient chair, clinician seating, and radiograph viewing station.',
     branchNote: 'Naraina Dental Centre – Actual Operatory Photograph',
   },
-  operatoryTeal2: {
-    id: 'operatory-teal-2',
-    order: 7,
-    title: 'Teal-Accented Clinical Operatory Bay',
-    category: 'Treatment Rooms',
-    webpSrc: '/src/assets/clinic/clinic_operatory_teal_interior_2.webp',
-    jpgSrc: '/src/assets/clinic/clinic_operatory_teal_interior_2.jpg',
-    width: 250,
-    height: 250,
-    aspectClass: 'aspect-square',
-    fitMode: 'cover',
-    alt: 'Clinical dental operatory room with frosted glass partition, teal cabinetry, and dental unit at Naraina Dental Centre',
-    caption:
-      'Clean clinical bay featuring privacy frosted glass partitioning and coordinated teal storage cabinetry.',
-    branchNote: 'Naraina Dental Centre – Actual Operatory Photograph',
-  },
-  operatoryChair4: {
-    id: 'operatory-chair-4',
-    order: 8,
-    title: 'Dental Chair & Instrument Delivery Unit View',
-    category: 'Treatment Rooms',
-    webpSrc: '/src/assets/clinic/clinic_operatory_chair_unit_4.webp',
-    jpgSrc: '/src/assets/clinic/clinic_operatory_chair_unit_4.jpg',
-    width: 360,
-    height: 360,
-    aspectClass: 'aspect-square',
-    fitMode: 'cover',
-    alt: 'Dental chair unit with instrument tray, spittoon assembly, and clinical counter at Naraina Dental Centre',
-    caption:
-      'Patient chair and clinical instrument tray setup prepared for dental consultations and procedures.',
-    branchNote: 'Naraina Dental Centre – Actual Operatory Photograph',
-  },
-  servicesBanner: {
-    id: 'services-banner',
-    order: 9,
-    title: 'Naraina Dental Centre Services Directory Graphic',
-    category: 'Services Overview',
-    webpSrc: '/src/assets/clinic/naraina_dental_centre_services_banner.webp',
-    jpgSrc: '/src/assets/clinic/naraina_dental_centre_services_banner.jpg',
-    width: 399,
-    height: 501,
-    aspectClass: 'aspect-[4/5]',
-    fitMode: 'contain',
-    alt: 'Naraina Dental Centre clinic services card listing Tooth Extraction, Dental Implant, Braces, Tooth Filling, Denture Installation, and Single Sitting RCT at A-17 Naraina Vihar',
-    caption:
-      'Clinic services overview card highlighting A-17 Naraina Vihar location and core dental treatments.',
-    branchNote: 'A-17 Naraina Vihar, New Delhi',
-  },
   carePhilosophy: {
     id: 'care-philosophy',
-    order: 10,
+    order: 15,
     title: 'Naraina Dental Centre Care Philosophy',
     category: 'Clinic Philosophy & Team',
+    branch: 'Clinic Identity & Education',
     webpSrc: '/src/assets/clinic/naraina_dental_centre_care_philosophy.webp',
     jpgSrc: '/src/assets/clinic/naraina_dental_centre_care_philosophy.jpg',
     width: 1440,
@@ -180,27 +272,12 @@ export const CLINIC_PHOTOS: Record<string, ClinicPhotoAsset> = {
       'Patient care philosophy card shared by Dr. Archana Sharma at Naraina Dental Centre.',
     branchNote: 'Naraina Dental Centre – Clinic Graphic',
   },
-  clinicTeamPoster: {
-    id: 'clinic-team-poster',
-    order: 11,
-    title: 'Dr. Archana Sharma Clinic – 25 Years Experience',
-    category: 'Clinic Philosophy & Team',
-    webpSrc: '/src/assets/clinic/naraina_dental_clinic_team_poster.webp',
-    jpgSrc: '/src/assets/clinic/naraina_dental_clinic_team_poster.jpg',
-    width: 1440,
-    height: 1440,
-    aspectClass: 'aspect-square',
-    fitMode: 'contain',
-    alt: 'Dr. Archana Sharma Clinic visual marking 25 years experience in Naraina Vihar and welcoming dental staff',
-    caption:
-      'Clinic milestone visual highlighting 25 years of experience in Naraina Vihar.',
-    branchNote: 'Naraina Vihar, New Delhi',
-  },
   dentalAwarenessAppleTip: {
     id: 'dental-awareness-apple-tip',
-    order: 12,
+    order: 16,
     title: 'Dental Awareness Graphic – Natural Tooth Care Tip',
     category: 'Clinic Philosophy & Team',
+    branch: 'Clinic Identity & Education',
     webpSrc: '/src/assets/clinic/naraina_dental_awareness_apple_tip.webp',
     jpgSrc: '/src/assets/clinic/naraina_dental_awareness_apple_tip.jpg',
     width: 510,
@@ -214,9 +291,10 @@ export const CLINIC_PHOTOS: Record<string, ClinicPhotoAsset> = {
   },
   clinicBrandLogo: {
     id: 'clinic-brand-logo',
-    order: 13,
+    order: 17,
     title: 'Naraina Dental Center Official Logo',
     category: 'Clinic Philosophy & Team',
+    branch: 'Clinic Identity & Education',
     webpSrc: '/src/assets/clinic/naraina_dental_center_logo.webp',
     jpgSrc: '/src/assets/clinic/naraina_dental_center_logo.jpg',
     width: 400,
@@ -230,18 +308,30 @@ export const CLINIC_PHOTOS: Record<string, ClinicPhotoAsset> = {
   },
 };
 
-export const ALL_CLINIC_PHOTOS: ClinicPhotoAsset[] = [
-  CLINIC_PHOTOS.cabinConsultation,
-  CLINIC_PHOTOS.clinicReceptionCabin,
-  CLINIC_PHOTOS.clinicOrangeOperatory,
+export const PRIMARY_BRANCH_PHOTOS: ClinicPhotoAsset[] = [
+  CLINIC_PHOTOS.branch1ExteriorSignage,
+  CLINIC_PHOTOS.branch1GlassEntrance,
+  CLINIC_PHOTOS.branch1WaitingLounge,
+  CLINIC_PHOTOS.branch1VisitorChair,
+  CLINIC_PHOTOS.branch1ConsultationCabin,
+  CLINIC_PHOTOS.branch1TreatmentOperatory,
+];
+
+export const SECOND_BRANCH_PHOTOS: ClinicPhotoAsset[] = [
   CLINIC_PHOTOS.doctorExcellencePortrait,
+  CLINIC_PHOTOS.branch2ReceptionWaiting,
+  CLINIC_PHOTOS.branch2ConsultationDesk,
+  CLINIC_PHOTOS.branch2OperatoryChair,
+  CLINIC_PHOTOS.branch2SuctionUnit,
+  CLINIC_PHOTOS.branch2WallArt,
+];
+
+export const ALL_CLINIC_PHOTOS: ClinicPhotoAsset[] = [
+  ...PRIMARY_BRANCH_PHOTOS,
+  ...SECOND_BRANCH_PHOTOS,
   CLINIC_PHOTOS.treatmentChair3,
   CLINIC_PHOTOS.operatoryChair1,
-  CLINIC_PHOTOS.operatoryTeal2,
-  CLINIC_PHOTOS.operatoryChair4,
-  CLINIC_PHOTOS.servicesBanner,
   CLINIC_PHOTOS.carePhilosophy,
-  CLINIC_PHOTOS.clinicTeamPoster,
   CLINIC_PHOTOS.dentalAwarenessAppleTip,
   CLINIC_PHOTOS.clinicBrandLogo,
 ];
