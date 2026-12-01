@@ -1,7 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AboutDoctorPage } from './pages/AboutDoctorPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AppointmentPage } from './pages/AppointmentPage';
 import { BlogDetailPage } from './pages/BlogDetailPage';
 import { BlogIndexPage } from './pages/BlogIndexPage';
@@ -34,7 +33,6 @@ export default function App() {
           <Route path="contact" element={<ContactPage />} />
           <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="terms-and-conditions" element={<TermsPage />} />
-          <Route path="admin" element={<AdminDashboardPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

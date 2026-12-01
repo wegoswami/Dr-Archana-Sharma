@@ -10,6 +10,7 @@ export interface RouteSeoMeta {
   ogType: 'website' | 'article';
   ogImagePath: string;
   noindex?: boolean;
+  found: boolean;
   structuredData: Record<string, unknown>;
 }
 
@@ -154,15 +155,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   };
 
   if (path === '/') {
-    const title = 'Dr. Archana Sharma – Naraina Dental Centre | Dentist in Naraina Vihar, New Delhi';
+    const title = 'Dr. Archana Sharma | Dentist in Naraina Vihar, New Delhi';
     const description =
-      'Experience compassionate dental care with Dr. Archana Sharma (Dental Surgeon, 25+ years experience) at Naraina Dental Centre in Naraina Vihar & Naraina, New Delhi.';
+      'Visit Dr. Archana Sharma – Naraina Dental Centre (25+ years experience) in Naraina Vihar & Naraina, New Delhi for trusted family dental care. Book today.';
     return {
       title,
       description,
       canonicalPath: '/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/',
         title,
@@ -184,15 +186,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/about/') {
-    const title = 'About Dr. Archana Sharma (Dental Surgeon, 25+ Years) | Naraina Dental Centre';
+    const title = 'About Dr. Archana Sharma | Dental Surgeon, Naraina Vihar';
     const description =
-      'Meet Dr. Archana Sharma, Dental Surgeon with 25+ years of experience at Naraina Dental Centre across Naraina Vihar and Naraina, New Delhi.';
+      'Meet Dr. Archana Sharma, Dental Surgeon with 25+ years of clinical experience at Naraina Dental Centre across two accessible branches in Naraina, New Delhi.';
     return {
       title,
       description,
       canonicalPath: '/about/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.doctorExcellencePortrait.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/about/',
         title,
@@ -208,15 +211,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/dental-treatments/') {
-    const title = 'Dental Treatments & Procedures | Dr. Archana Sharma, Naraina Vihar';
+    const title = 'Dental Treatments in Naraina Vihar | Dr. Archana Sharma';
     const description =
-      'Explore 10 dental treatments at Dr. Archana Sharma – Naraina Dental Centre including root canal, dental implants, teeth whitening, braces, crowns, and cleaning.';
+      "Explore 10 dental treatments at Naraina Dental Centre: root canal, implants, teeth whitening, braces, crowns, scaling, extractions & children's dental care.";
     return {
       title,
       description,
       canonicalPath: '/dental-treatments/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.clinicOrangeOperatory.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/dental-treatments/',
         title,
@@ -252,6 +256,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
         canonicalPath: `/dental-treatments/${treatment.slug}/`,
         ogType: 'website',
         ogImagePath: CLINIC_PHOTOS.clinicOrangeOperatory.jpgSrc,
+        found: true,
         structuredData: buildGraph(
           `/dental-treatments/${treatment.slug}/`,
           treatment.seoTitle,
@@ -285,15 +290,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/facilities/') {
-    const title = 'Clinic Facilities & Operatories | Naraina Dental Centre, New Delhi';
+    const title = 'Dental Clinic Facilities in Naraina | Naraina Dental Centre';
     const description =
-      'Tour the real clinical operatories, consultation cabin, dental chairs, and reception at Dr. Archana Sharma – Naraina Dental Centre in Naraina Vihar, New Delhi.';
+      'Tour the authentic dental operatories, consultation cabin, and clinical chairs at Dr. Archana Sharma – Naraina Dental Centre in Naraina Vihar, New Delhi.';
     return {
       title,
       description,
       canonicalPath: '/facilities/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.treatmentChair3.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/facilities/',
         title,
@@ -309,15 +315,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/gallery/') {
-    const title = 'Clinic Photo Gallery | Dr. Archana Sharma – Naraina Dental Centre';
+    const title = 'Clinic Photo Gallery | Dr. Archana Sharma, Naraina Vihar';
     const description =
-      'View genuine interior photographs of Dr. Archana Sharma – Naraina Dental Centre operatories, consultation cabin, and reception in Naraina, New Delhi.';
+      'Browse genuine photographs of Dr. Archana Sharma – Naraina Dental Centre operatories, consultation room, and clinic spaces in Naraina Vihar, New Delhi.';
     return {
       title,
       description,
       canonicalPath: '/gallery/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.clinicReceptionCabin.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/gallery/',
         title,
@@ -332,15 +339,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/reviews/') {
-    const title = 'Patient Reviews & Feedback | Dr. Archana Sharma – Naraina Dental Centre';
+    const title = 'Patient Reviews | Dr. Archana Sharma Naraina Dental Centre';
     const description =
-      'View Google rating summary (4.9 stars across 62 clinic-documented reviews) and verified Google Business Profile links for Dr. Archana Sharma in Naraina Vihar.';
+      'Check patient rating summary (4.9 stars, 62 clinic-recorded reviews) and verified Google location details for Dr. Archana Sharma in Naraina Vihar, Delhi.';
     return {
       title,
       description,
       canonicalPath: '/reviews/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/reviews/',
         title,
@@ -356,15 +364,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/blog/') {
-    const title = 'Oral Health Education & Dental Care Blog | Dr. Archana Sharma';
+    const title = 'Dental Care Tips & Oral Health Blog | Dr. Archana Sharma';
     const description =
-      'Educational dental health guides on routine checkups, oral hygiene, toothache causes, root canal care, and children’s dental care from Naraina Dental Centre.';
+      'Read practical oral hygiene guides, root canal preparation tips, and children dental care articles by Dr. Archana Sharma at Naraina Dental Centre, Delhi.';
     return {
       title,
       description,
       canonicalPath: '/blog/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/blog/',
         title,
@@ -388,6 +397,7 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
         canonicalPath: `/blog/${article.slug}/`,
         ogType: 'article',
         ogImagePath: article.featuredImage,
+        found: true,
         structuredData: buildGraph(
           `/blog/${article.slug}/`,
           article.seoTitle,
@@ -426,15 +436,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/appointment/') {
-    const title = 'Book Dental Appointment | Dr. Archana Sharma – Naraina Dental Centre';
+    const title = 'Book Dental Appointment | Dr. Archana Sharma, Naraina';
     const description =
-      'Request an appointment with Dr. Archana Sharma at Naraina Dental Centre (Naraina Vihar & Naraina, New Delhi). Call +91-9811759289 or send your enquiry on WhatsApp.';
+      'Book a dental consultation with Dr. Archana Sharma in Naraina Vihar or Naraina, New Delhi. Call +91-9811759289 or send your appointment via WhatsApp.';
     return {
       title,
       description,
       canonicalPath: '/appointment/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/appointment/',
         title,
@@ -450,15 +461,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/contact/') {
-    const title = 'Contact Dr. Archana Sharma – Naraina Dental Centre | Naraina Vihar, New Delhi';
+    const title = 'Contact Naraina Dental Centre | Dr. Archana Sharma, Delhi';
     const description =
-      'Contact Dr. Archana Sharma – Naraina Dental Centre across two Naraina branches. Call +91-9811759289, WhatsApp, or email drarchanasharma24@gmail.com. Open Mon–Sat 9:30 AM – 8:00 PM.';
+      'Contact Dr. Archana Sharma across Naraina Vihar (A-17 B2) & Naraina (WZ-435 A). Open Mon–Sat 9:30 AM–8:00 PM. Call or WhatsApp +91-9811759289 today.';
     return {
       title,
       description,
       canonicalPath: '/contact/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.clinicReceptionCabin.jpgSrc,
+      found: true,
       structuredData: buildGraph(
         '/contact/',
         title,
@@ -474,15 +486,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/privacy-policy/') {
-    const title = 'Privacy Policy | Dr. Archana Sharma – Naraina Dental Centre';
+    const title = 'Privacy Policy | Dr. Archana Sharma – Naraina Dental';
     const description =
-      'Privacy notice explaining how appointment and contact enquiry details are handled at Dr. Archana Sharma – Naraina Dental Centre.';
+      'Read the privacy policy for Dr. Archana Sharma – Naraina Dental Centre explaining how patient appointment enquiries and contact details are handled safely.';
     return {
       title,
       description,
       canonicalPath: '/privacy-policy/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      found: true,
       structuredData: buildGraph('/privacy-policy/', title, description, [], [
         { name: 'Home', path: '/' },
         { name: 'Privacy Policy', path: '/privacy-policy/' },
@@ -491,15 +504,16 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
   }
 
   if (path === '/terms-and-conditions/') {
-    const title = 'Terms & Conditions | Dr. Archana Sharma – Naraina Dental Centre';
+    const title = 'Terms & Conditions | Dr. Archana Sharma – Naraina Dental';
     const description =
-      'Website terms of use and educational dental content disclaimer for Dr. Archana Sharma – Naraina Dental Centre.';
+      'Review the website terms of use, educational dental content disclaimer, and appointment enquiry guidelines for Dr. Archana Sharma – Naraina Dental Centre.';
     return {
       title,
       description,
       canonicalPath: '/terms-and-conditions/',
       ogType: 'website',
       ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
+      found: true,
       structuredData: buildGraph('/terms-and-conditions/', title, description, [], [
         { name: 'Home', path: '/' },
         { name: 'Terms & Conditions', path: '/terms-and-conditions/' },
@@ -507,30 +521,18 @@ export function resolveRouteSeo(rawPath: string, siteDomain: string): RouteSeoMe
     };
   }
 
-  if (path === '/admin/') {
-    const title = 'Clinic Admin Portal | Dr. Archana Sharma – Naraina Dental Centre';
-    const description = 'Private clinic administration portal.';
-    return {
-      title,
-      description,
-      canonicalPath: '/admin/',
-      ogType: 'website',
-      ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
-      noindex: true,
-      structuredData: buildGraph('/admin/', title, description),
-    };
-  }
-
-  // Fallback
-  const fallbackTitle = 'Dr. Archana Sharma – Naraina Dental Centre | Naraina Vihar, New Delhi';
-  const fallbackDescription =
-    'Expert dental care by Dr. Archana Sharma (Dental Surgeon, 25+ years experience) at Naraina Dental Centre across Naraina Vihar & Naraina, New Delhi.';
+  // Unknown route -> 404 + noindex
+  const notFoundTitle = 'Page Not Found (404) | Dr. Archana Sharma Dental Centre';
+  const notFoundDescription =
+    'The page you requested could not be found on Dr. Archana Sharma – Naraina Dental Centre. Visit our homepage, dental treatments, or appointment page.';
   return {
-    title: fallbackTitle,
-    description: fallbackDescription,
+    title: notFoundTitle,
+    description: notFoundDescription,
     canonicalPath: path,
     ogType: 'website',
     ogImagePath: CLINIC_PHOTOS.cabinConsultation.jpgSrc,
-    structuredData: buildGraph(path, fallbackTitle, fallbackDescription, [], undefined, true),
+    noindex: true,
+    found: false,
+    structuredData: buildGraph(path, notFoundTitle, notFoundDescription),
   };
 }

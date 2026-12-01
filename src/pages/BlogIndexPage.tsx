@@ -26,8 +26,8 @@ export function BlogIndexPage() {
   return (
     <>
       <SeoHead
-        title="Dental Health Blog | Dr. Archana Sharma, Naraina Vihar"
-        description="Read educational dental care guides covering routine checkups, oral hygiene, toothache causes, root canal preparation, and children's dental care."
+        title="Dental Care Tips & Oral Health Blog | Dr. Archana Sharma"
+        description="Read practical oral hygiene guides, root canal preparation tips, and children dental care articles by Dr. Archana Sharma at Naraina Dental Centre, Delhi."
         canonicalPath="/blog/"
         breadcrumbs={breadcrumbs}
       />
@@ -42,8 +42,9 @@ export function BlogIndexPage() {
               Dental Health Blog
             </h1>
             <p className="mt-3 text-base text-[#667085]">
-              Initial educational draft articles prepared for clinical review. Content is for
-              general oral health awareness and does not replace an in-person dental exam.
+              Practical oral health education articles covering daily hygiene, preventive checkups,
+              and common dental questions. Content is informational and complements an in-person
+              dental examination.
             </p>
           </div>
 
@@ -126,12 +127,6 @@ export function BlogIndexPage() {
                     <span className="font-medium text-[#21A6A1]">{article.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{article.readTime}</span>
-                    {article.isDraft && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>Editorial Draft</span>
-                      </>
-                    )}
                   </div>
                   <h2 className="mt-2.5 font-display text-xl font-semibold text-[#123B63]">
                     <Link to={`/blog/${article.slug}/`} className="hover:text-[#2477B8]">
@@ -143,7 +138,7 @@ export function BlogIndexPage() {
               </div>
 
               <div className="px-6 pb-6 pt-3 border-t border-[#123B63]/8 flex items-center justify-between">
-                <span className="text-xs text-[#667085]">{article.publishedDate}</span>
+                <span className="text-xs text-[#667085]">Patient Education Guide</span>
                 <Link
                   to={`/blog/${article.slug}/`}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2477B8] hover:text-[#123B63]"

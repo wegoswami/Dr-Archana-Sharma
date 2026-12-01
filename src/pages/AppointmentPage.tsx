@@ -19,8 +19,8 @@ export function AppointmentPage() {
   return (
     <>
       <SeoHead
-        title="Book Appointment | Dr. Archana Sharma – Naraina Dental Centre"
-        description="Request a dental appointment with Dr. Archana Sharma at Naraina Dental Centre across Naraina Vihar & Naraina, New Delhi. Call +91-9811759289 or book online."
+        title="Book Dental Appointment | Dr. Archana Sharma, Naraina"
+        description="Book a dental consultation with Dr. Archana Sharma in Naraina Vihar or Naraina, New Delhi. Call +91-9811759289 or send your appointment via WhatsApp."
         canonicalPath="/appointment/"
         breadcrumbs={breadcrumbs}
       />
@@ -29,6 +29,18 @@ export function AppointmentPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <Breadcrumbs items={breadcrumbs} />
 
+          <div className="mb-8 max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#21A6A1]">
+              Naraina Dental Centre · New Delhi
+            </p>
+            <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#123B63]">
+              Book a Dental Appointment
+            </h1>
+            <p className="mt-2.5 text-base text-[#667085]">
+              Schedule a visit with Dr. Archana Sharma at our Naraina Vihar or Naraina branch.
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <AppointmentForm defaultTreatment={defaultTreatment} />
@@ -36,9 +48,9 @@ export function AppointmentPage() {
 
             <aside className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
               <div className="rounded-3xl border border-[#123B63]/10 bg-white p-6 sm:p-8 clinic-card-shadow">
-                <h1 className="font-display text-2xl font-bold text-[#123B63]">
+                <h2 className="font-display text-2xl font-bold text-[#123B63]">
                   Clinic Details &amp; Hours
-                </h1>
+                </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#667085]">
                   Choose your preferred Naraina branch, date, and dental concern. Appointment
                   requests are confirmed once the clinic verifies slot availability.

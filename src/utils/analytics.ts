@@ -8,6 +8,7 @@ declare global {
 }
 
 export type ClinicAnalyticsEvent =
+  | 'page_view'
   | 'appointment_form_submit'
   | 'appointment_whatsapp_prepared'
   | 'whatsapp_click'
@@ -36,4 +37,11 @@ export function trackEvent(eventName: ClinicAnalyticsEvent, params: Record<strin
   } catch {
     // Non-blocking analytics call
   }
+}
+
+export function trackPageView(path: string, title?: string): void {
+  trackEvent('page_view', {
+    page_path: path,
+    page_title: title || (typeof document !== 'undefined' ? document.title : ''),
+  });
 }

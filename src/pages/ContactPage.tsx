@@ -135,8 +135,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Dr. Archana Sharma – Naraina Dental Centre | Naraina Vihar, New Delhi"
-        description="Contact Dr. Archana Sharma – Naraina Dental Centre across two Naraina branches. Call +91-9811759289, WhatsApp, or email drarchanasharma24@gmail.com. Open Mon–Sat 9:30 AM – 8:00 PM."
+        title="Contact Naraina Dental Centre | Dr. Archana Sharma, Delhi"
+        description="Contact Dr. Archana Sharma across Naraina Vihar (A-17 B2) & Naraina (WZ-435 A). Open Mon–Sat 9:30 AM–8:00 PM. Call or WhatsApp +91-9811759289 today."
         canonicalPath="/contact/"
         breadcrumbs={breadcrumbs}
         includeDentistSchema

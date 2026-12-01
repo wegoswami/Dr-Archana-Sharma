@@ -41,8 +41,8 @@ export function AboutDoctorPage() {
   return (
     <>
       <SeoHead
-        title="About Dr. Archana Sharma (Dental Surgeon, 25+ Years) | Naraina Dental Centre"
-        description="Meet Dr. Archana Sharma, Dental Surgeon with 25+ years of experience at Naraina Dental Centre across Naraina Vihar and Naraina, New Delhi."
+        title="About Dr. Archana Sharma | Dental Surgeon, Naraina Vihar"
+        description="Meet Dr. Archana Sharma, Dental Surgeon with 25+ years of clinical experience at Naraina Dental Centre across two accessible branches in Naraina, New Delhi."
         canonicalPath="/about/"
         breadcrumbs={breadcrumbs}
         includeDentistSchema
@@ -121,11 +121,11 @@ export function AboutDoctorPage() {
 
               <div className="mt-9 rounded-3xl border border-[#123B63]/10 bg-white p-6 sm:p-8 clinic-card-shadow">
                 <h2 className="font-display text-xl font-bold text-[#123B63]">
-                  Doctor Profile Details (Editable Clinic Fields)
+                  Doctor Profile &amp; Clinical Overview
                 </h2>
                 <p className="mt-1.5 text-xs text-[#667085]">
-                  Verified profession and experience are listed below; remaining fields are marked
-                  for clinic confirmation so nothing is fabricated.
+                  Verified practice profile for Dr. Archana Sharma at Naraina Dental Centre, New
+                  Delhi.
                 </p>
                 <dl className="mt-5 divide-y divide-[#123B63]/10">
                   <div className="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">

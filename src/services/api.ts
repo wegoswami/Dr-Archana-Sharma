@@ -4,7 +4,6 @@ export interface BackendStatusResponse {
   configured: boolean;
   firestoreConfigured: boolean;
   firebaseAuthConfigured: boolean;
-  adminAllowlistConfigured: boolean;
   whatsappConfigured: boolean;
   missingItems: string[];
   message?: string;
@@ -23,14 +22,6 @@ export async function fetchBackendStatus(): Promise<BackendStatusResponse> {
   const res = await fetch('/api/backend-status');
   if (!res.ok) {
     throw new Error('Unable to verify backend configuration status.');
-  }
-  return res.json() as Promise<BackendStatusResponse>;
-}
-
-export async function fetchAdminStatus(): Promise<BackendStatusResponse> {
-  const res = await fetch('/api/admin/status');
-  if (!res.ok) {
-    throw new Error('Unable to inspect admin configuration status.');
   }
   return res.json() as Promise<BackendStatusResponse>;
 }

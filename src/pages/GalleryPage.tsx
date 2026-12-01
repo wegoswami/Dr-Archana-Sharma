@@ -33,8 +33,8 @@ export function GalleryPage() {
   return (
     <>
       <SeoHead
-        title="Clinic Gallery | Dr. Archana Sharma Dental Clinic, Naraina Vihar"
-        description="Browse all 13 authentic clinic photographs, treatment rooms, consultation spaces, and clinic graphics from Dr. Archana Sharma – Naraina Dental Centre in New Delhi."
+        title="Clinic Photo Gallery | Dr. Archana Sharma, Naraina Vihar"
+        description="Browse genuine photographs of Dr. Archana Sharma – Naraina Dental Centre operatories, consultation room, and clinic spaces in Naraina Vihar, New Delhi."
         canonicalPath="/gallery/"
         breadcrumbs={breadcrumbs}
       />

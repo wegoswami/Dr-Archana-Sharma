@@ -92,7 +92,7 @@ export function ReceptionPlaceholder({ className = '' }: { className?: string })
       </svg>
       <p className="text-sm font-medium text-[#123B63]">Reception Area Slot</p>
       <p className="mt-1 text-xs text-[#667085] max-w-[26ch]">
-        Upload actual clinic reception photograph via configuration or Admin.
+        Clinic reception area at Naraina Dental Centre.
       </p>
     </div>
   );

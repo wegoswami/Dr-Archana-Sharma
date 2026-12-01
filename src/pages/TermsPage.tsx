@@ -10,8 +10,8 @@ export function TermsPage() {
   return (
     <>
       <SeoHead
-        title="Terms and Conditions | Dr. Archana Sharma Dental Clinic"
-        description="Terms and conditions governing website usage, educational dental content, and appointment enquiry requests for drarchanasharma.in."
+        title="Terms & Conditions | Dr. Archana Sharma – Naraina Dental"
+        description="Review the website terms of use, educational dental content disclaimer, and appointment enquiry guidelines for Dr. Archana Sharma – Naraina Dental Centre."
         canonicalPath="/terms-and-conditions/"
         breadcrumbs={breadcrumbs}
       />

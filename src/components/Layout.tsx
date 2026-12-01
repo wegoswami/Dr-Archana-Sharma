@@ -1,15 +1,20 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { trackPageView } from '../utils/analytics';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 import { FloatingWhatsAppButton } from './WhatsAppAction';
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+    const timer = window.setTimeout(() => {
+      trackPageView(`${pathname}${search}`, document.title);
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, [pathname, search]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#243447]">

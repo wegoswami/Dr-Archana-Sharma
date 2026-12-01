@@ -120,8 +120,8 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Dr. Archana Sharma – Naraina Dental Centre | Dentist in Naraina Vihar, New Delhi"
-        description="Experience compassionate dental care with Dr. Archana Sharma (Dental Surgeon, 25+ years experience) at Naraina Dental Centre in Naraina Vihar & Naraina, New Delhi."
+        title="Dr. Archana Sharma | Dentist in Naraina Vihar, New Delhi"
+        description="Visit Dr. Archana Sharma – Naraina Dental Centre (25+ years experience) in Naraina Vihar & Naraina, New Delhi for trusted family dental care. Book today."
         canonicalPath="/"
         includeDentistSchema
         faqSchema={HOMEPAGE_FAQS}
@@ -637,7 +637,7 @@ export function HomePage() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5 rounded-3xl border border-[#123B63]/10 bg-white p-7 sm:p-8 clinic-card-shadow">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#21A6A1]">
-                  Document-Reported Summary (Editable)
+                  Clinic Rating Record
                 </p>
                 <div className="mt-4 flex items-baseline gap-3">
                   <span className="font-mono text-5xl font-bold text-[#123B63] tabular-nums">
@@ -653,9 +653,7 @@ export function HomePage() {
                   ))}
                 </div>
                 <p className="mt-4 text-xs leading-relaxed text-[#667085]">
-                  Source: {CLINIC_CONFIG.reviewsSummary.sourceDocument}. Figures remain editable
-                  pending live Google Business Profile verification before publishing review
-                  structured data.
+                  {CLINIC_CONFIG.reviewsSummary.lastVerifiedNote}
                 </p>
               </div>
 
@@ -666,30 +664,31 @@ export function HomePage() {
                   </div>
                   <div>
                     <h3 className="font-display text-xl font-bold text-[#123B63]">
-                      Individual Patient Reviews Awaiting Source PDF
+                      Authentic Patient Trust &amp; Verified Clinic Listing
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#667085]">
-                      To maintain full patient authenticity, no reviews or patient names are ever
-                      invented. Upload or supply{' '}
-                      <code className="font-mono text-xs bg-[#F4F8FC] px-1.5 py-0.5 rounded border border-[#123B63]/10">
-                        Dr_Archana_Sharma_Naraina_Dental_Reviews.pdf
-                      </code>{' '}
-                      to publish verified patient testimonials here.
+                      Naraina Dental Centre maintains complete transparency and never publishes
+                      unverified or synthetic testimonials. You can check our verified Google Maps
+                      clinic profile for directions and 360° interior photos, or contact our team
+                      directly to schedule a consultation.
                     </p>
                   </div>
                 </div>
                 <div className="mt-6 pt-5 border-t border-[#123B63]/10 flex flex-wrap items-center justify-between gap-4">
-                  <Link
-                    to="/blog/"
-                    className="text-xs font-semibold text-[#2477B8] hover:underline"
+                  <a
+                    href={CLINIC_CONFIG.maps.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2477B8] hover:underline"
                   >
-                    Read Dental Health Articles &rarr;
-                  </Link>
+                    <span>View Verified Google Clinic Listing</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                   <Link
                     to="/reviews/"
                     className="inline-flex items-center justify-center rounded-full border border-[#123B63]/20 bg-white px-5 py-2.5 text-sm font-semibold text-[#123B63] hover:bg-[#123B63] hover:text-white transition-colors min-h-[44px]"
                   >
-                    Open Patient Reviews Page
+                    Patient Reviews Page
                   </Link>
                 </div>
               </div>

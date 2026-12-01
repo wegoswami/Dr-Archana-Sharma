@@ -25,8 +25,8 @@ export function TreatmentsIndexPage() {
   return (
     <>
       <SeoHead
-        title="Dental Treatments in Naraina Vihar, New Delhi | Dr. Archana Sharma"
-        description="Explore educational guides across 10 dental treatment categories including general dentistry, root canal treatment, dental implants, scaling, braces, and gum treatment."
+        title="Dental Treatments in Naraina Vihar | Dr. Archana Sharma"
+        description="Explore 10 dental treatments at Naraina Dental Centre: root canal, implants, teeth whitening, braces, crowns, scaling, extractions & children's dental care."
         canonicalPath="/dental-treatments/"
         breadcrumbs={breadcrumbs}
       />
@@ -44,9 +44,8 @@ export function TreatmentsIndexPage() {
                 Dental Treatments
               </h1>
               <p className="mt-3 text-base text-[#667085]">
-                Educational information covering 10 common dental care categories. Unverified
-                services remain clearly marked pending final confirmation from Dr. Archana
-                Sharma&apos;s clinic.
+                Clear, patient-friendly educational guides across 10 core dental care categories.
+                Suitable treatment plans are recommended after an in-person clinical examination.
               </p>
             </div>
 

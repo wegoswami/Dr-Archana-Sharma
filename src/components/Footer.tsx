@@ -41,9 +41,6 @@ export function Footer() {
               <Link to="/terms-and-conditions/" className="hover:text-[#123B63] transition-colors">
                 Terms and Conditions
               </Link>
-              <Link to="/admin/" className="hover:text-[#123B63] transition-colors">
-                Clinic Admin Portal
-              </Link>
             </div>
           </div>
 
@@ -176,7 +173,7 @@ export function Footer() {
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               ) : (
-                <span>Google Maps links pending verification — editable in clinic config.</span>
+                <span>Contact +91-9811759289 for clinic directions.</span>
               )}
             </div>
           </div>

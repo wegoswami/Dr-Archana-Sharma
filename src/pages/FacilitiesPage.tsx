@@ -63,8 +63,8 @@ export function FacilitiesPage() {
   return (
     <>
       <SeoHead
-        title="Our Clinic & Facilities | Dr. Archana Sharma – Naraina Dental Centre"
-        description="Explore the actual clinical environment, dental operatories, consultation cabin, and treatment room equipment at Dr. Archana Sharma – Naraina Dental Centre in New Delhi."
+        title="Dental Clinic Facilities in Naraina | Naraina Dental Centre"
+        description="Tour the authentic dental operatories, consultation cabin, and clinical chairs at Dr. Archana Sharma – Naraina Dental Centre in Naraina Vihar, New Delhi."
         canonicalPath="/facilities/"
         breadcrumbs={breadcrumbs}
       />

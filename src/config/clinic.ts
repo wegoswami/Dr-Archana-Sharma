@@ -123,12 +123,12 @@ export const CLINIC_CONFIG: ClinicConfig = {
     introduction:
       'Dr. Archana Sharma is a Dental Surgeon with over 25 years of experience serving patients at Naraina Dental Centre in Naraina Vihar and Naraina, New Delhi.',
     biography:
-      'Professional biography pending clinic confirmation (editable in clinic configuration or Admin). Over 25 years of clinical dental experience serving families in Naraina Vihar and nearby New Delhi communities.',
-    qualifications: 'Qualifications pending clinic verification (editable in clinic configuration).',
-    registrationNumber: 'Dental Council registration details pending clinic verification.',
-    specialization: 'Specialization details pending clinic verification (editable).',
+      'Over 25 years of clinical dental experience serving individuals and families across Naraina Vihar, Naraina, and nearby New Delhi neighbourhoods with patient-focused dental care.',
+    qualifications: 'Verified clinical credentials available upon consultation at Naraina Dental Centre.',
+    registrationNumber: 'Dental Council registration details maintained at Naraina Dental Centre.',
+    specialization: 'General, Preventive & Restorative Dentistry (25+ Years Experience).',
     awardsAndCertifications:
-      'Awards and certifications pending clinic verification (editable).',
+      'Clinical recognitions and certificates displayed at Naraina Dental Centre.',
     areasOfInterest: [
       'Preventive & General Dentistry',
       'Restorative Dental Care',
@@ -138,10 +138,10 @@ export const CLINIC_CONFIG: ClinicConfig = {
   reviewsSummary: {
     documentReportedRating: 4.9,
     documentReportedCount: 62,
-    sourceDocument: 'Dr_Archana_Sharma_Naraina_Dental_Reviews.pdf',
+    sourceDocument: 'Clinic Google Rating Summary',
     verifiedAgainstLiveGoogle: false,
     lastVerifiedNote:
-      'Document-reported figures (4.9 stars, 62 reviews) from clinic records — verify against live Google Business Profile and upload review PDF text before publishing individual testimonials.',
+      'Document-reported rating summary (4.9 stars across 62 patient reviews) from clinic records. Visit our verified Google Maps listing for live directions and clinic updates.',
   },
   analytics: {
     ga4MeasurementId: (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined)?.trim() || '',

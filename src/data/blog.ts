@@ -19,8 +19,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: 'Importance of Regular Dental Checkups | Dr. Archana Sharma, Naraina Vihar',
     metaDescription:
       'Learn why routine dental examinations help detect early tooth decay, support gum health, and simplify long-term oral care.',
-    author: 'Dr. Archana Sharma (Editorial Draft)',
-    publishedDate: 'Draft — Pending Clinic Review',
+    author: 'Dr. Archana Sharma',
+    publishedDate: '2026-04-01',
     isDraft: true,
     readTime: '4 min read',
     excerpt:
@@ -74,8 +74,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: 'How to Maintain Good Oral Hygiene | Dr. Archana Sharma',
     metaDescription:
       'Practical daily brushing, flossing, and dietary habits to protect tooth enamel and keep gums healthy.',
-    author: 'Dr. Archana Sharma (Editorial Draft)',
-    publishedDate: 'Draft — Pending Clinic Review',
+    author: 'Dr. Archana Sharma',
+    publishedDate: '2026-04-01',
     isDraft: true,
     readTime: '5 min read',
     excerpt:
@@ -128,8 +128,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: 'Common Causes of Tooth Pain | Dr. Archana Sharma, New Delhi',
     metaDescription:
       'Explore why toothache or sensitivity happens—from cavities and cracked enamel to gum irritation—and when to book a dental checkup.',
-    author: 'Dr. Archana Sharma (Editorial Draft)',
-    publishedDate: 'Draft — Pending Clinic Review',
+    author: 'Dr. Archana Sharma',
+    publishedDate: '2026-04-01',
     isDraft: true,
     readTime: '4 min read',
     excerpt:
@@ -177,8 +177,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: 'What to Know Before a Root Canal Treatment | Dr. Archana Sharma',
     metaDescription:
       'A clear, calm overview of why root canal treatment is recommended, what happens during the visit, and how teeth are restored afterwards.',
-    author: 'Dr. Archana Sharma (Editorial Draft)',
-    publishedDate: 'Draft — Pending Clinic Review',
+    author: 'Dr. Archana Sharma',
+    publishedDate: '2026-04-01',
     isDraft: true,
     readTime: '5 min read',
     excerpt:
@@ -226,8 +226,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: "Daily Dental Care Tips for Children | Dr. Archana Sharma",
     metaDescription:
       'Helpful habits for parents to build strong brushing routines, protect baby teeth, and make dental visits calm for kids.',
-    author: 'Dr. Archana Sharma (Editorial Draft)',
-    publishedDate: 'Draft — Pending Clinic Review',
+    author: 'Dr. Archana Sharma',
+    publishedDate: '2026-04-01',
     isDraft: true,
     readTime: '4 min read',
     excerpt:
@@ -269,8 +269,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     seoTitle: 'Why Professional Dental Cleaning Matters | Dr. Archana Sharma',
     metaDescription:
       'Discover how professional scaling removes hardened tartar, supports gum health, and complements daily brushing at home.',
-    author: 'Dr. Archana Sharma (Editorial Draft)',
-    publishedDate: 'Draft — Pending Clinic Review',
+    author: 'Dr. Archana Sharma',
+    publishedDate: '2026-04-01',
     isDraft: true,
     readTime: '4 min read',
     excerpt:

@@ -24,7 +24,11 @@ function escapeHtmlAttr(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-function injectRouteSeo(html: string, reqPath: string, siteDomain: string): string {
+function injectRouteSeo(
+  html: string,
+  reqPath: string,
+  siteDomain: string,
+): { html: string; found: boolean } {
   const meta = resolveRouteSeo(reqPath, siteDomain);
   const canonicalUrl = `${siteDomain}${meta.canonicalPath}`;
   const ogImage = `${siteDomain}${meta.ogImagePath}`;
@@ -51,7 +55,10 @@ function injectRouteSeo(html: string, reqPath: string, siteDomain: string): stri
     <script id="clinic-structured-data" type="application/ld+json">${JSON.stringify(meta.structuredData)}</script>
     <!-- SEO_META_END -->`;
 
-  return html.replace(/<!-- SEO_META_START -->[\s\S]*?<!-- SEO_META_END -->/, seoBlock);
+  return {
+    html: html.replace(/<!-- SEO_META_START -->[\s\S]*?<!-- SEO_META_END -->/, seoBlock),
+    found: meta.found,
+  };
 }
 
 // Simple in-memory rate limiter for form endpoints (spam protection)
@@ -74,23 +81,19 @@ function getBackendConfigurationState() {
   const firebaseProjectId = (process.env.FIREBASE_PROJECT_ID || '').trim();
   const firebaseApiKey = (process.env.FIREBASE_WEB_API_KEY || '').trim();
   const firebaseAuthDomain = (process.env.FIREBASE_AUTH_DOMAIN || '').trim();
-  const adminAllowlist = (process.env.ADMIN_ALLOWLIST_EMAILS || '').trim();
 
   const firestoreConfigured = Boolean(firebaseProjectId && firebaseApiKey);
   const firebaseAuthConfigured = Boolean(firebaseProjectId && firebaseApiKey && firebaseAuthDomain);
-  const adminAllowlistConfigured = Boolean(adminAllowlist);
 
   const missingItems: string[] = [];
   if (!firebaseProjectId) missingItems.push('FIREBASE_PROJECT_ID');
   if (!firebaseApiKey) missingItems.push('FIREBASE_WEB_API_KEY');
   if (!firebaseAuthDomain) missingItems.push('FIREBASE_AUTH_DOMAIN');
-  if (!adminAllowlist) missingItems.push('ADMIN_ALLOWLIST_EMAILS');
 
   return {
     configured: firestoreConfigured && firebaseAuthConfigured,
     firestoreConfigured,
     firebaseAuthConfigured,
-    adminAllowlistConfigured,
     whatsappConfigured: true,
     missingItems,
   };
@@ -154,16 +157,6 @@ async function createServer() {
 
   app.get('/api/backend-status', (_req: Request, res: Response) => {
     res.json(getBackendConfigurationState());
-  });
-
-  app.get('/api/admin/status', (_req: Request, res: Response) => {
-    const state = getBackendConfigurationState();
-    res.json({
-      ...state,
-      message: state.configured
-        ? 'Firebase Authentication and Firestore configuration detected.'
-        : 'Firebase Authentication and Firestore database are not yet provisioned for this clinic site.',
-    });
   });
 
   app.post('/api/appointments', (req: Request, res: Response) => {
@@ -372,6 +365,19 @@ ${urlEntries}
 </urlset>`);
   });
 
+  // Sitemap Index (prevents 404 when SEO tools check /sitemap_index.xml)
+  app.get('/sitemap_index.xml', (_req: Request, res: Response) => {
+    const lastMod = new Date().toISOString().split('T')[0];
+    res.header('Content-Type', 'application/xml');
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${SITE_DOMAIN}/sitemap.xml</loc>
+    <lastmod>${lastMod}</lastmod>
+  </sitemap>
+</sitemapindex>`);
+  });
+
   // Google Search Console HTML file verification
   app.get('/google20e306314b2c9da9.html', (_req: Request, res: Response) => {
     res.header('Content-Type', 'text/html; charset=utf-8');
@@ -460,46 +466,44 @@ ${faqLines}
     res.header('Content-Type', 'text/plain; charset=utf-8');
     res.send(`User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 Sitemap: ${SITE_DOMAIN}/sitemap.xml
+Sitemap: ${SITE_DOMAIN}/sitemap_index.xml
 `);
+  });
+
+  // Return 404 JSON for any unknown API endpoints (prevents HTML fallback)
+  app.all('/api/*', (_req: Request, res: Response) => {
+    res.status(404).json({ ok: false, error: 'API endpoint not found.' });
   });
 
   if (!IS_PROD) {
@@ -526,8 +530,11 @@ Sitemap: ${SITE_DOMAIN}/sitemap.xml
       try {
         const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-        const withSeo = injectRouteSeo(transformed, req.originalUrl, SITE_DOMAIN);
-        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(withSeo);
+        const { html: withSeo, found } = injectRouteSeo(transformed, req.originalUrl, SITE_DOMAIN);
+        res
+          .status(found ? 200 : 404)
+          .set({ 'Content-Type': 'text/html; charset=utf-8' })
+          .end(withSeo);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
         next(err);
@@ -542,8 +549,11 @@ Sitemap: ${SITE_DOMAIN}/sitemap.xml
       const indexHtmlPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexHtmlPath)) {
         const rawHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
-        const withSeo = injectRouteSeo(rawHtml, req.originalUrl, SITE_DOMAIN);
-        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(withSeo);
+        const { html: withSeo, found } = injectRouteSeo(rawHtml, req.originalUrl, SITE_DOMAIN);
+        res
+          .status(found ? 200 : 404)
+          .set({ 'Content-Type': 'text/html; charset=utf-8' })
+          .send(withSeo);
       } else {
         res.status(404).send('Application build not found. Run npm run build first.');
       }

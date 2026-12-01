@@ -10,8 +10,8 @@ export function PrivacyPolicyPage() {
   return (
     <>
       <SeoHead
-        title="Privacy Policy | Dr. Archana Sharma Dental Clinic"
-        description="Privacy policy explaining how patient appointment enquiries, consent, and clinic contact details are handled on drarchanasharma.in."
+        title="Privacy Policy | Dr. Archana Sharma – Naraina Dental"
+        description="Read the privacy policy for Dr. Archana Sharma – Naraina Dental Centre explaining how patient appointment enquiries and contact details are handled safely."
         canonicalPath="/privacy-policy/"
         breadcrumbs={breadcrumbs}
       />
@@ -45,7 +45,7 @@ export function PrivacyPolicyPage() {
             <p className="mt-2 text-sm sm:text-base text-[#667085]">
               Enquiry details are used solely by Dr. Archana Sharma&apos;s clinic staff to respond to
               your questions and coordinate appointment availability. Patient enquiry records are
-              restricted to authorized clinic administrators and are never published publicly.
+              restricted to authorized clinic staff and are never published publicly.
             </p>
           </section>
 

@@ -45,16 +45,13 @@ export function BlogDetailPage() {
       <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <Breadcrumbs items={breadcrumbs} />
 
-        {article.isDraft && (
-          <div className="mb-6 rounded-xl border border-[#2477B8]/25 bg-[#F4F8FC] p-4 text-xs sm:text-sm text-[#243447] flex items-start gap-3">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2477B8]" aria-hidden="true" />
-            <p>
-              Educational Draft: Prepared as patient oral health information pending clinic
-              review and publication confirmation. This article does not constitute personalized
-              medical advice.
-            </p>
-          </div>
-        )}
+        <div className="mb-6 rounded-xl border border-[#2477B8]/25 bg-[#F4F8FC] p-4 text-xs sm:text-sm text-[#243447] flex items-start gap-3">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2477B8]" aria-hidden="true" />
+          <p>
+            Patient Education Note: This guide shares general oral health awareness and does not
+            replace an in-person clinical examination by Dr. Archana Sharma.
+          </p>
+        </div>
 
         <header>
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#667085]">
@@ -62,9 +59,7 @@ export function BlogDetailPage() {
             <span aria-hidden="true">·</span>
             <span>{article.readTime}</span>
             <span aria-hidden="true">·</span>
-            <span>{article.publishedDate}</span>
-            <span aria-hidden="true">·</span>
-            <span>By {article.author}</span>
+            <span>Naraina Dental Centre</span>
           </div>
 
           <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#123B63] leading-tight">
